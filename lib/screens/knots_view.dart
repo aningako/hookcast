@@ -51,7 +51,7 @@ class KnotsView extends StatelessWidget {
           ),
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           children: [
-            KnotDiagram(wraps: k.wraps, loop: k.loop),
+            KnotDiagram(kind: k.kind, wraps: k.wraps),
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(10),

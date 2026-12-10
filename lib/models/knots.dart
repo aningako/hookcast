@@ -4,21 +4,21 @@ class Knot {
   final String use; // one-line "what it's for"
   final String best; // when to reach for it
   final List<String> steps;
-  final int wraps; // coils to animate in the diagram
-  final bool loop; // true = a loop/pass-over knot (non-slip, palomar)
+  final int wraps; // coil count for the diagram
+  final String kind; // which knot the diagram draws: fg|uni|loop|palomar|clinch
   const Knot(this.name,
       {required this.use,
       required this.best,
       required this.steps,
-      this.wraps = 5,
-      this.loop = false});
+      required this.kind,
+      this.wraps = 5});
 }
 
 /// The core knots for shore / lure fishing on this coast.
 const List<Knot> fishingKnots = <Knot>[
   Knot(
     'FG Knot',
-    wraps: 8, loop: false,
+    kind: 'fg', wraps: 7,
     use: 'Braid main line → mono/fluoro leader',
     best: 'The go-to for casting lures — slim enough to run through the guides.',
     steps: [
@@ -31,7 +31,7 @@ const List<Knot> fishingKnots = <Knot>[
   ),
   Knot(
     'Uni Knot',
-    wraps: 6, loop: false,
+    kind: 'uni', wraps: 6,
     use: 'Line → hook, swivel or snap (and line→line as a Double Uni)',
     best: 'The all-rounder — easy to tie, holds well in mono and braid.',
     steps: [
@@ -44,7 +44,7 @@ const List<Knot> fishingKnots = <Knot>[
   ),
   Knot(
     'Non-Slip Loop Knot',
-    wraps: 4, loop: true,
+    kind: 'loop', wraps: 4,
     use: 'Line → minnow / stickbait / snap — a loop that lets the lure swing',
     best: 'For minnows and hard lures: the open loop gives a livelier action.',
     steps: [
@@ -57,7 +57,7 @@ const List<Knot> fishingKnots = <Knot>[
   ),
   Knot(
     'Palomar Knot',
-    wraps: 3, loop: true,
+    kind: 'palomar', wraps: 3,
     use: 'Line → hook, snap or swivel — very strong, quick',
     best: 'Best strength in braid; ideal for tying on snaps and jig heads fast.',
     steps: [
@@ -70,7 +70,7 @@ const List<Knot> fishingKnots = <Knot>[
   ),
   Knot(
     'Improved Clinch',
-    wraps: 6, loop: false,
+    kind: 'clinch', wraps: 6,
     use: 'Line → hook or snap swivel',
     best: 'A classic, reliable bait-fishing knot in mono up to ~10 kg.',
     steps: [
