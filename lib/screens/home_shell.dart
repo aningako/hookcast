@@ -1,0 +1,160 @@
+import 'package:flutter/material.dart';
+
+import '../models/forecast.dart';
+import '../models/spot.dart';
+import '../services/bite_score.dart';
+import '../services/open_meteo_service.dart';
+import '../services/solunar_service.dart';
+import '../theme.dart';
+import 'fish_view.dart';
+import 'today_view.dart';
+
+class HomeShell extends StatefulWidget {
+  const HomeShell({super.key});
+  @override
+  State<HomeShell> createState() => _HomeShellState();
+}
+
+class _HomeShellState extends State<HomeShell> {
+  final _api = OpenMeteoService();
+  Spot _spot = seedSpots.first;
+  int _tab = 0;
+  late Future<Forecast> _future;
+
+  @override
+  void initState() {
+    super.initState();
+    _future = _load();
+  }
+
+  Future<Forecast> _load() async {
+    final wx = await _api.fetch(_spot);
+    final now = DateTime.now();
+    final dayStart = DateTime(now.year, now.month, now.day);
+    final sol = SolunarService.computeDay(dayStart, _spot.lat, _spot.lon);
+    final bite = BiteScore.compute(sol, wx, dayStart, _spot);
+    return Forecast(wx: wx, sol: sol, bite: bite, spot: _spot, dayStart: dayStart);
+  }
+
+  void _reload() => setState(() => _future = _load());
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        titleSpacing: 16,
+        title: Row(
+          children: [
+            const Icon(Icons.phishing, color: HC.sunrise, size: 24),
+            const SizedBox(width: 8),
+            RichText(
+              text: const TextSpan(
+                style: TextStyle(
+                    fontSize: 21,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -0.5),
+                children: [
+                  TextSpan(text: 'Hook', style: TextStyle(color: HC.sand)),
+                  TextSpan(text: 'Cast', style: TextStyle(color: HC.sunrise)),
+                ],
+              ),
+            ),
+          ],
+        ),
+        actions: [_spotMenu()],
+      ),
+      body: FutureBuilder<Forecast>(
+        future: _future,
+        builder: (context, snap) {
+          if (snap.connectionState == ConnectionState.waiting) {
+            return const Center(
+                child: CircularProgressIndicator(color: HC.sunrise));
+          }
+          if (snap.hasError) {
+            return _error('${snap.error}');
+          }
+          final f = snap.data!;
+          return RefreshIndicator(
+            color: HC.sunrise,
+            onRefresh: () async => _reload(),
+            child: IndexedStack(
+              index: _tab,
+              children: [TodayView(f), FishView(f)],
+            ),
+          );
+        },
+      ),
+      bottomNavigationBar: NavigationBar(
+        backgroundColor: HC.panel,
+        indicatorColor: HC.sunrise.withValues(alpha: 0.22),
+        selectedIndex: _tab,
+        onDestinationSelected: (i) => setState(() => _tab = i),
+        destinations: const [
+          NavigationDestination(
+              icon: Icon(Icons.waves_outlined, color: HC.slate),
+              selectedIcon: Icon(Icons.waves, color: HC.sunrise),
+              label: 'Today'),
+          NavigationDestination(
+              icon: Icon(Icons.set_meal_outlined, color: HC.slate),
+              selectedIcon: Icon(Icons.set_meal, color: HC.sunrise),
+              label: 'Fish'),
+        ],
+      ),
+    );
+  }
+
+  Widget _spotMenu() {
+    return PopupMenuButton<Spot>(
+      color: HC.panel,
+      onSelected: (s) => setState(() {
+        _spot = s;
+        _future = _load();
+      }),
+      itemBuilder: (_) => [
+        for (final s in seedSpots)
+          PopupMenuItem(
+            value: s,
+            child: Text('${s.name} · ${s.area}',
+                style: TextStyle(
+                    color: s == _spot ? HC.sunrise : HC.sand, fontSize: 13)),
+          ),
+      ],
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: Row(
+          children: [
+            const Icon(Icons.place, color: HC.teal, size: 18),
+            const SizedBox(width: 4),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 110),
+              child: Text(_spot.name,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: HC.sand, fontSize: 13)),
+            ),
+            const Icon(Icons.arrow_drop_down, color: HC.slate),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _error(String msg) {
+    return ListView(children: [
+      const SizedBox(height: 120),
+      Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(children: [
+            const Icon(Icons.cloud_off, color: HC.slate, size: 40),
+            const SizedBox(height: 12),
+            Text('Could not load forecast.\n$msg',
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: HC.slate)),
+            const SizedBox(height: 16),
+            FilledButton(onPressed: _reload, child: const Text('Retry')),
+          ]),
+        ),
+      ),
+    ]);
+  }
+}

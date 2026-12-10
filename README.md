@@ -13,7 +13,7 @@ Built with Flutter — runs on **Android and iOS** from one codebase.
 - **Today's bite window** — an hourly 0–100 bite score across the day.
 - **Feeding periods** — solunar Major (moon overhead / underfoot) and Minor (moonrise / moonset) windows, computed on-device.
 - **Live conditions** — air temp, wind, pressure, surf height, sea temp.
-- **Spot picker** — seeded with Subic Bay Freeport, Camayan/Triboa, Morong (Bataan), Pundaquit, Botolan and Iba.
+- **Spot picker** — Malawaan Park, Subic Bay Freeport, Camayan/Triboa, Morong (Bataan), Pundaquit, Botolan, Iba.
 - **HookCast read** — a plain-language summary of the day (rule-based preview; AI narrative coming).
 
 ## Data sources

@@ -11,6 +11,7 @@ class Spot {
 /// west-facing Zambales / Bataan coast. Coordinates are approximate shore
 /// points; refine per real fishing marks later.
 const List<Spot> seedSpots = <Spot>[
+  Spot('Malawaan Park', 'SBFZ waterfront, Subic', 14.79, 120.28),
   Spot('Subic Bay Freeport', 'SBFZ, Olongapo', 14.80, 120.27),
   Spot('Camayan / Triboa', 'Bay mouth, SBFZ', 14.76, 120.24),
   Spot('Morong', 'Bataan', 14.68, 120.27),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'screens/today_screen.dart';
+import 'screens/home_shell.dart';
 import 'theme.dart';
 
 void main() => runApp(const HookCastApp());
@@ -14,7 +14,7 @@ class HookCastApp extends StatelessWidget {
       title: 'HookCast',
       debugShowCheckedModeBanner: false,
       theme: hookCastTheme(),
-      home: const TodayScreen(),
+      home: const HomeShell(),
     );
   }
 }
