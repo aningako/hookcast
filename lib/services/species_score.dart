@@ -1,5 +1,6 @@
-import '../models/forecast.dart';
+import '../models/conditions.dart';
 import '../models/species.dart';
+import 'solunar_service.dart';
 
 class RankedSpecies {
   final Species species;
@@ -7,20 +8,26 @@ class RankedSpecies {
   RankedSpecies(this.species, this.score);
 }
 
-/// Scores each species for today's conditions (season, tide energy from moon
-/// phase, swell, water clarity, low-light preference) and ranks them.
+/// Scores each species for a given day's conditions (season, tide energy from
+/// moon phase, swell, water clarity, low-light preference) and ranks them.
 ///
 /// NOTE: tide ENERGY is proxied from moon phase (spring tides near new/full)
 /// until the real tide API (WorldTides) is wired — then swap in actual tidal
 /// range/flow.
 class SpeciesScore {
-  static List<RankedSpecies> rank(Forecast f) {
-    final avg = _avgWave(f);
+  /// Rank species for [dayStart] (local midnight) using that day's [sol]unar
+  /// data and the shared [wx] series.
+  static List<RankedSpecies> rank(
+    SolunarDay sol,
+    Conditions wx,
+    DateTime dayStart,
+  ) {
+    final avg = _avgWave(wx, dayStart);
     // Spring tides near new & full moon → stronger movement.
-    final tideEnergy = ((f.sol.illum - 0.5).abs() * 2).clamp(0.0, 1.0);
+    final tideEnergy = ((sol.illum - 0.5).abs() * 2).clamp(0.0, 1.0);
     // Rough clarity proxy: calmer swell = clearer water.
     final clearScore = (1 - (avg / 1.5)).clamp(0.0, 1.0);
-    final month = f.dayStart.month;
+    final month = dayStart.month;
     final isAmihan = month == 12 || month <= 2;
 
     final ranked = <RankedSpecies>[];
@@ -44,20 +51,20 @@ class SpeciesScore {
     return ranked;
   }
 
-  static double _avgWave(Forecast f) {
+  static double _avgWave(Conditions wx, DateTime dayStart) {
     double sum = 0;
     int n = 0;
-    for (final h in f.wx.hours) {
-      if (h.time.year == f.dayStart.year &&
-          h.time.month == f.dayStart.month &&
-          h.time.day == f.dayStart.day &&
+    for (final h in wx.hours) {
+      if (h.time.year == dayStart.year &&
+          h.time.month == dayStart.month &&
+          h.time.day == dayStart.day &&
           h.waveHeight != null) {
         sum += h.waveHeight!;
         n++;
       }
     }
     if (n > 0) return sum / n;
-    final first = f.wx.hours.isNotEmpty ? f.wx.hours.first.waveHeight : null;
+    final first = wx.hours.isNotEmpty ? wx.hours.first.waveHeight : null;
     return first ?? 0.5;
   }
 

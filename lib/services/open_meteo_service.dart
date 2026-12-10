@@ -17,7 +17,7 @@ class OpenMeteoService {
       'hourly':
           'wave_height,wave_period,wave_direction,sea_surface_temperature',
       'timezone': 'auto',
-      'forecast_days': '2',
+      'forecast_days': '7',
     });
     final wxUri = Uri.parse(_wxBase).replace(queryParameters: {
       'latitude': spot.lat.toString(),
@@ -26,7 +26,7 @@ class OpenMeteoService {
           'temperature_2m,wind_speed_10m,wind_direction_10m,surface_pressure,weather_code',
       'hourly': 'surface_pressure',
       'timezone': 'auto',
-      'forecast_days': '2',
+      'forecast_days': '7',
     });
 
     final results = await Future.wait([

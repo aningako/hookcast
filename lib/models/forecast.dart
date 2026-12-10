@@ -1,4 +1,5 @@
 import 'conditions.dart';
+import 'outlook.dart';
 import 'spot.dart';
 import '../services/bite_score.dart';
 import '../services/solunar_service.dart';
@@ -10,6 +11,8 @@ class Forecast {
   final BiteScore bite;
   final Spot spot;
   final DateTime dayStart;
+  final DateTime loadedAt;
+  final List<DayOutlook> outlook; // today + next 6 days
 
   Forecast({
     required this.wx,
@@ -17,5 +20,7 @@ class Forecast {
     required this.bite,
     required this.spot,
     required this.dayStart,
+    required this.loadedAt,
+    required this.outlook,
   });
 }

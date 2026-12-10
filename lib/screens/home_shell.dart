@@ -4,9 +4,12 @@ import '../models/forecast.dart';
 import '../models/spot.dart';
 import '../services/bite_score.dart';
 import '../services/open_meteo_service.dart';
+import '../services/outlook_service.dart';
 import '../services/solunar_service.dart';
 import '../theme.dart';
 import 'fish_view.dart';
+import 'knots_view.dart';
+import 'outlook_view.dart';
 import 'today_view.dart';
 
 class HomeShell extends StatefulWidget {
@@ -33,7 +36,16 @@ class _HomeShellState extends State<HomeShell> {
     final dayStart = DateTime(now.year, now.month, now.day);
     final sol = SolunarService.computeDay(dayStart, _spot.lat, _spot.lon);
     final bite = BiteScore.compute(sol, wx, dayStart, _spot);
-    return Forecast(wx: wx, sol: sol, bite: bite, spot: _spot, dayStart: dayStart);
+    final outlook = OutlookService.build(wx, _spot);
+    return Forecast(
+      wx: wx,
+      sol: sol,
+      bite: bite,
+      spot: _spot,
+      dayStart: dayStart,
+      loadedAt: DateTime.now(),
+      outlook: outlook,
+    );
   }
 
   void _reload() => setState(() => _future = _load());
@@ -79,7 +91,12 @@ class _HomeShellState extends State<HomeShell> {
             onRefresh: () async => _reload(),
             child: IndexedStack(
               index: _tab,
-              children: [TodayView(f), FishView(f)],
+              children: [
+                TodayView(f),
+                FishView(f),
+                OutlookView(f),
+                const KnotsView(),
+              ],
             ),
           );
         },
@@ -98,6 +115,14 @@ class _HomeShellState extends State<HomeShell> {
               icon: Icon(Icons.set_meal_outlined, color: HC.slate),
               selectedIcon: Icon(Icons.set_meal, color: HC.sunrise),
               label: 'Fish'),
+          NavigationDestination(
+              icon: Icon(Icons.calendar_month_outlined, color: HC.slate),
+              selectedIcon: Icon(Icons.calendar_month, color: HC.sunrise),
+              label: '7-Day'),
+          NavigationDestination(
+              icon: Icon(Icons.anchor_outlined, color: HC.slate),
+              selectedIcon: Icon(Icons.anchor, color: HC.sunrise),
+              label: 'Knots'),
         ],
       ),
     );

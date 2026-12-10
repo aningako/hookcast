@@ -4,7 +4,7 @@
 
 HookCast fuses tide, swell, weather and **solunar feeding times** into a simple hourly *bite window*, so you know the best hours to fish before you head out.
 
-Built with Flutter — runs on **Android and iOS** from one codebase.
+Built with Flutter — one codebase, runs on **Android, iOS, Windows, macOS, Linux and the web**.
 
 ---
 
@@ -15,7 +15,11 @@ Built with Flutter — runs on **Android and iOS** from one codebase.
 - **Live conditions** — air temp, wind, pressure, surf height, sea temp.
 - **Spot picker** — Malawaan Park, Subic Bay Freeport, Camayan/Triboa, Morong (Bataan), Pundaquit, Botolan, Iba.
 - **HookCast read** — a plain-language summary of the day (rule-based preview; AI narrative coming).
-- **What's Biting** — target species for your coast (talakitok, apahap, lapu-lapu, maya-maya, tangigue and more), each scored for today's conditions, with the lures, bait and technique that work.
+- **What's Biting** — target species for your coast (talakitok, apahap, lapu-lapu, maya-maya, tangigue and more), each with its own painted portrait and scored for today's conditions, with the lures, bait and technique that work.
+- **7-day outlook** — a daily bite rating, best window, moon phase and the top fish for each of the next 7 days at the selected spot.
+- **Rig guide per fish** — suggested hook size and sinker weight (grams) alongside the lures and bait.
+- **Knot guide** — FG, Uni, Non-Slip Loop, Palomar and Improved Clinch, each with a looping animated diagram and step-by-step tying, plus a "which knot when" for snaps and minnows.
+- **Date & time header** — today's day, date and clock, plus when the forecast last refreshed.
 
 ## Data sources
 
@@ -33,18 +37,29 @@ Built with Flutter — runs on **Android and iOS** from one codebase.
 > Requires the [Flutter SDK](https://docs.flutter.dev/get-started/install).
 
 ```bash
-# one-time: generate the android/ios platform folders for this project
+# one-time: (re)generate the platform runners for this checkout
 flutter create .
 
 flutter pub get
-flutter run        # on a connected device or emulator
+flutter run        # pick a device, or:
+flutter run -d windows
+flutter run -d macos
+flutter run -d linux
+flutter run -d chrome
 ```
 
-To build a release APK:
+Build a release for your platform:
 
 ```bash
-flutter build apk --release
+flutter build apk --release      # Android
+flutter build ios --release      # iOS (on macOS)
+flutter build windows --release  # Windows
+flutter build macos --release    # macOS
+flutter build linux --release    # Linux
+flutter build web --release      # Web
 ```
+
+> Desktop builds compile on their own OS: build Windows on Windows, macOS on macOS, Linux on Linux.
 
 ## Roadmap
 
@@ -52,7 +67,7 @@ flutter build apk --release
 - [ ] AI narrative read via the Claude API
 - [ ] Catch log (species, size, photo, conditions-at-catch)
 - [ ] GPS "my location" spot + saved custom spots
-- [ ] 7-day outlook
+- [ ] Real species photos (open-licensed) alongside the painted portraits
 
 ## Credits
 

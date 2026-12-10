@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/forecast.dart';
 import '../services/species_score.dart';
 import '../theme.dart';
+import '../widgets/fish_avatar.dart';
 
 class FishView extends StatelessWidget {
   final Forecast f;
@@ -10,7 +11,7 @@ class FishView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ranked = SpeciesScore.rank(f);
+    final ranked = SpeciesScore.rank(f.sol, f.wx, f.dayStart);
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
       children: [
@@ -40,6 +41,8 @@ class FishView extends StatelessWidget {
           tilePadding: const EdgeInsets.symmetric(horizontal: 14),
           title: Row(
             children: [
+              FishAvatar(s.local, size: 44),
+              const SizedBox(width: 10),
               _scoreChip(r.score),
               const SizedBox(width: 12),
               Expanded(
@@ -63,6 +66,8 @@ class FishView extends StatelessWidget {
             _line(Icons.place_outlined, 'Where', s.habitat),
             _line(Icons.sports_handball_outlined, 'How', s.method),
             _line(Icons.schedule, 'Best', s.bestWindow),
+            _line(Icons.phishing, 'Hook', s.hook),
+            _line(Icons.scale_outlined, 'Sinker', s.sinker),
             const SizedBox(height: 8),
             if (s.lures.isNotEmpty) _chips('Lures', s.lures, HC.sunrise),
             _chips('Bait', s.baits, HC.teal),
@@ -106,7 +111,7 @@ class FishView extends StatelessWidget {
           Icon(icon, size: 16, color: HC.slate),
           const SizedBox(width: 8),
           SizedBox(
-            width: 42,
+            width: 48,
             child: Text(label,
                 style: const TextStyle(color: HC.slate, fontSize: 12)),
           ),

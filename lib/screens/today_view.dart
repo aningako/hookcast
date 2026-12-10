@@ -15,6 +15,8 @@ class TodayView extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
       children: [
+        _dateHeader(),
+        const SizedBox(height: 12),
         _currentCard(),
         const SizedBox(height: 12),
         _biteCard(),
@@ -22,6 +24,40 @@ class TodayView extends StatelessWidget {
         _windowsCard(),
         const SizedBox(height: 12),
         _readCard(),
+      ],
+    );
+  }
+
+  Widget _dateHeader() {
+    final now = DateTime.now();
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(DateFormat('EEEE').format(now),
+                style: const TextStyle(
+                    color: HC.sand,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700)),
+            Text(DateFormat('MMMM d, y').format(now),
+                style: const TextStyle(color: HC.slate, fontSize: 13)),
+          ],
+        ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Text(DateFormat('h:mm a').format(now),
+                style: const TextStyle(
+                    color: HC.teal,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700)),
+            Text('updated ${DateFormat('h:mm a').format(f.loadedAt)}',
+                style: const TextStyle(color: HC.slate, fontSize: 11)),
+          ],
+        ),
       ],
     );
   }
