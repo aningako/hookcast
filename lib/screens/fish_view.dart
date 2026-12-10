@@ -14,7 +14,8 @@ class FishView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ranked = SpeciesScore.rank(f.sol, f.wx, f.dayStart, f.spot);
+    final ranked =
+        SpeciesScore.rank(f.sol, f.wx, f.dayStart, f.spot, tides: f.tides);
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
       children: [

@@ -1,6 +1,7 @@
 import 'conditions.dart';
 import 'outlook.dart';
 import 'spot.dart';
+import 'tides.dart';
 import '../services/bite_score.dart';
 import '../services/solunar_service.dart';
 
@@ -13,6 +14,7 @@ class Forecast {
   final DateTime dayStart;
   final DateTime loadedAt;
   final List<DayOutlook> outlook; // today + next 6 days
+  final Tides? tides; // null when no WorldTides key / fetch failed
 
   Forecast({
     required this.wx,
@@ -22,5 +24,6 @@ class Forecast {
     required this.dayStart,
     required this.loadedAt,
     required this.outlook,
+    this.tides,
   });
 }

@@ -18,6 +18,10 @@ class TodayView extends StatelessWidget {
         _dateHeader(),
         const SizedBox(height: 12),
         _currentCard(),
+        if (f.tides != null && !f.tides!.isEmpty) ...[
+          const SizedBox(height: 12),
+          _tideCard(),
+        ],
         const SizedBox(height: 12),
         _biteCard(),
         const SizedBox(height: 12),
@@ -104,6 +108,73 @@ class TodayView extends StatelessWidget {
                 color: HC.sand, fontSize: 18, fontWeight: FontWeight.w600)),
         Text(label, style: const TextStyle(color: HC.slate, fontSize: 12)),
       ],
+    );
+  }
+
+  Widget _tideCard() {
+    final tides = f.tides!;
+    final tf = DateFormat('h:mm a');
+    final now = DateTime.now();
+    final nowH = tides.heightAt(now);
+    final moving = tides.movementAt(now); // 0 slack … 1 running
+    final state = moving >= 0.66
+        ? 'running hard'
+        : moving >= 0.33
+            ? 'moving'
+            : 'near slack';
+    // Next few highs/lows from today onward.
+    final today = DateTime(now.year, now.month, now.day);
+    final upcoming = tides.extremes
+        .where((e) => e.time.isAfter(now.subtract(const Duration(hours: 1))))
+        .where((e) =>
+            e.time.isBefore(today.add(const Duration(days: 1, hours: 6))))
+        .take(4)
+        .toList();
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text('Tide',
+                    style: TextStyle(
+                        color: HC.sand,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600)),
+                Row(
+                  children: [
+                    Icon(
+                        moving >= 0.33
+                            ? Icons.swap_vert
+                            : Icons.pause_circle_outline,
+                        color: moving >= 0.33 ? HC.sunrise : HC.slate,
+                        size: 16),
+                    const SizedBox(width: 5),
+                    Text(state,
+                        style: TextStyle(
+                            color: moving >= 0.33 ? HC.sunrise : HC.slate,
+                            fontSize: 13)),
+                  ],
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 18,
+              runSpacing: 12,
+              children: [
+                if (nowH != null) _stat('${nowH.toStringAsFixed(2)} m', 'Now'),
+                for (final e in upcoming)
+                  _stat(tf.format(e.time),
+                      '${e.high ? 'High' : 'Low'} ${e.height.toStringAsFixed(1)}m'),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -254,8 +325,11 @@ class TodayView extends StatelessWidget {
                 style:
                     const TextStyle(color: HC.sand, fontSize: 14, height: 1.45)),
             const SizedBox(height: 10),
-            const Text('Preview — rule-based. Tides + AI narrative coming next.',
-                style: TextStyle(
+            Text(
+                f.tides != null
+                    ? 'Rule-based read with live tides. AI narrative coming next.'
+                    : 'Rule-based read. Add a WorldTides key for tides; AI narrative next.',
+                style: const TextStyle(
                     color: HC.slate,
                     fontSize: 11,
                     fontStyle: FontStyle.italic)),

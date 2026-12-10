@@ -1,6 +1,7 @@
 import '../models/conditions.dart';
 import '../models/species.dart';
 import '../models/spot.dart';
+import '../models/tides.dart';
 import 'solunar_service.dart';
 
 class RankedSpecies {
@@ -22,11 +23,16 @@ class SpeciesScore {
     SolunarDay sol,
     Conditions wx,
     DateTime dayStart,
-    Spot spot,
-  ) {
+    Spot spot, {
+    Tides? tides,
+  }) {
     final avg = _avgWave(wx, dayStart);
-    // Spring tides near new & full moon → stronger movement.
-    final tideEnergy = ((sol.illum - 0.5).abs() * 2).clamp(0.0, 1.0);
+    // Tide energy for the day. With real tides: the day's tidal range (spring
+    // tides = bigger range = more movement). Else proxy from moon phase.
+    final range = tides?.rangeOn(dayStart);
+    final tideEnergy = range != null
+        ? (range / 1.6).clamp(0.0, 1.0)
+        : ((sol.illum - 0.5).abs() * 2).clamp(0.0, 1.0);
     // Rough clarity proxy: calmer swell = clearer water.
     final clearScore = (1 - (avg / 1.5)).clamp(0.0, 1.0);
     final month = dayStart.month;

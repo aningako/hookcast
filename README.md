@@ -19,6 +19,9 @@ Built with Flutter — one codebase, runs on **Android, iOS, Windows, macOS, Lin
 - **7-day outlook** — a daily bite rating, best window, moon phase and the top fish for each of the next 7 days at the selected spot.
 - **Rig guide per fish** — suggested hook size and sinker weight (grams) alongside the lures and bait.
 - **Knot guide** — FG, Uni, Non-Slip Loop, Palomar and Improved Clinch, each with a looping animated diagram and step-by-step tying, plus a "which knot when" for snaps and minnows.
+- **Live tides** — real high/low times, current height and tidal-movement state (running / slack), feeding into the bite window and fish scoring (WorldTides; needs a free key).
+- **Spot-aware** — each spot's water type (reef, river mouth, structure, surf, sandy) reshapes the fish ranking and tips.
+- **About & support** — how-to, credits, and a Ko-fi link.
 - **Date & time header** — today's day, date and clock, plus when the forecast last refreshed.
 
 ## Data sources
@@ -28,9 +31,9 @@ Built with Flutter — one codebase, runs on **Android, iOS, Windows, macOS, Lin
 | Waves / swell / sea temp | [Open-Meteo Marine](https://open-meteo.com/en/docs/marine-weather-api) | No |
 | Weather / wind / pressure | [Open-Meteo](https://open-meteo.com/) | No |
 | Solunar (sun/moon) | Computed on-device | No |
-| Tides *(planned)* | WorldTides / Stormglass | Yes* |
+| Tides (high/low, movement) | [WorldTides](https://www.worldtides.info) | Yes* |
 
-\* Tide heights need an API key — it goes in `lib/secrets.dart` (git-ignored), never committed.
+\* The tide key goes in `lib/secrets.dart` (git-ignored, never committed). Without it the app still runs and falls back to a moon-phase tide proxy.
 
 ## Run it
 
@@ -39,6 +42,11 @@ Built with Flutter — one codebase, runs on **Android, iOS, Windows, macOS, Lin
 ```bash
 # one-time: (re)generate the platform runners for this checkout
 flutter create .
+
+# one-time: set up local secrets (git-ignored). Tides need a free key.
+cp lib/secrets.dart.example lib/secrets.dart
+#   then edit lib/secrets.dart and paste your WorldTides key
+#   (https://www.worldtides.info — free tier). Leave it '' to run without tides.
 
 flutter pub get
 flutter run        # pick a device, or:
@@ -63,7 +71,7 @@ flutter build web --release      # Web
 
 ## Roadmap
 
-- [ ] Tide heights + tide-movement factor in the bite score (WorldTides)
+- [x] Tide heights + tide-movement factor in the bite score (WorldTides)
 - [ ] AI narrative read via the Claude API
 - [ ] Catch log (species, size, photo, conditions-at-catch)
 - [ ] GPS "my location" spot + saved custom spots

@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 
+import '../models/conditions.dart';
 import '../models/forecast.dart';
 import '../models/spot.dart';
+import '../models/tides.dart';
 import '../services/bite_score.dart';
 import '../services/open_meteo_service.dart';
 import '../services/outlook_service.dart';
 import '../services/solunar_service.dart';
+import '../services/tides_service.dart';
 import '../theme.dart';
 import 'about_view.dart';
 import 'fish_view.dart';
@@ -21,6 +24,7 @@ class HomeShell extends StatefulWidget {
 
 class _HomeShellState extends State<HomeShell> {
   final _api = OpenMeteoService();
+  final _tideApi = TidesService();
   Spot _spot = seedSpots.first;
   int _tab = 0;
   late Future<Forecast> _future;
@@ -32,20 +36,27 @@ class _HomeShellState extends State<HomeShell> {
   }
 
   Future<Forecast> _load() async {
-    final wx = await _api.fetch(_spot);
+    final spot = _spot;
+    final results = await Future.wait([
+      _api.fetch(spot),
+      _tideApi.fetch(spot),
+    ]);
+    final wx = results[0] as Conditions;
+    final tides = results[1] as Tides?;
     final now = DateTime.now();
     final dayStart = DateTime(now.year, now.month, now.day);
-    final sol = SolunarService.computeDay(dayStart, _spot.lat, _spot.lon);
-    final bite = BiteScore.compute(sol, wx, dayStart, _spot);
-    final outlook = OutlookService.build(wx, _spot);
+    final sol = SolunarService.computeDay(dayStart, spot.lat, spot.lon);
+    final bite = BiteScore.compute(sol, wx, dayStart, spot, tides: tides);
+    final outlook = OutlookService.build(wx, spot, tides: tides);
     return Forecast(
       wx: wx,
       sol: sol,
       bite: bite,
-      spot: _spot,
+      spot: spot,
       dayStart: dayStart,
       loadedAt: DateTime.now(),
       outlook: outlook,
+      tides: tides,
     );
   }
 

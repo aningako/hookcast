@@ -2,6 +2,7 @@ import 'package:intl/intl.dart';
 
 import '../models/conditions.dart';
 import '../models/spot.dart';
+import '../models/tides.dart';
 import 'solunar_service.dart';
 
 /// Fuses solunar windows, twilight, barometric trend and wave quality into an
@@ -21,8 +22,9 @@ class BiteScore {
     SolunarDay sol,
     Conditions wx,
     DateTime dayStart,
-    Spot spot,
-  ) {
+    Spot spot, {
+    Tides? tides,
+  }) {
     final scores = <int>[];
     for (var h = 0; h < 24; h++) {
       final center = dayStart.add(Duration(hours: h, minutes: 30));
@@ -36,6 +38,11 @@ class BiteScore {
 
       if (_near(center, sol.sunrise, 60) || _near(center, sol.sunset, 60)) {
         s += 20;
+      }
+
+      // Real tidal flow: fish feed on the moving water, less at slack.
+      if (tides != null && !tides.isEmpty) {
+        s += tides.movementAt(center) * 16 - 4;
       }
 
       final here = wx.at(center);
@@ -66,7 +73,8 @@ class BiteScore {
       if (scores[h] > scores[best]) best = h;
     }
 
-    return BiteScore(scores, best, _summary(sol, scores, best, wx, dayStart));
+    return BiteScore(
+        scores, best, _summary(sol, scores, best, wx, dayStart, tides));
   }
 
   static bool _near(DateTime c, DateTime? e, int mins) =>
@@ -78,6 +86,7 @@ class BiteScore {
     int best,
     Conditions wx,
     DateTime dayStart,
+    Tides? tides,
   ) {
     final tf = DateFormat('h:mm a');
     final bestTime = dayStart.add(Duration(hours: best, minutes: 30));
@@ -122,6 +131,14 @@ class BiteScore {
           ? ' at ${now.wavePeriod!.toStringAsFixed(0)}s'
           : '';
       buf.write('Surf ~$wh m$per. ');
+    }
+
+    if (tides != null && !tides.isEmpty) {
+      final nx = tides.nextAfter(bestTime);
+      if (nx != null) {
+        buf.write(
+            'Tide ${nx.high ? 'rising to a high' : 'dropping to a low'} ~${tf.format(nx.time)} — fish the moving water. ');
+      }
     }
 
     buf.write('Moon: ${sol.phaseName} (${(sol.illum * 100).round()}% lit).');
