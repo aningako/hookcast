@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../models/forecast.dart';
 import '../services/species_score.dart';
@@ -41,7 +42,7 @@ class FishView extends StatelessWidget {
           tilePadding: const EdgeInsets.symmetric(horizontal: 14),
           title: Row(
             children: [
-              FishAvatar(s.local, size: 44),
+              FishAvatar(s.local, size: 44, imageUrl: s.imageUrl),
               const SizedBox(width: 10),
               _scoreChip(r.score),
               const SizedBox(width: 12),
@@ -71,6 +72,25 @@ class FishView extends StatelessWidget {
             const SizedBox(height: 8),
             if (s.lures.isNotEmpty) _chips('Lures', s.lures, HC.sunrise),
             _chips('Bait', s.baits, HC.teal),
+            if (s.wikiUrl.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              InkWell(
+                onTap: () => launchUrl(Uri.parse(s.wikiUrl),
+                    mode: LaunchMode.externalApplication),
+                child: const Row(
+                  children: [
+                    Icon(Icons.open_in_new, size: 14, color: HC.teal),
+                    SizedBox(width: 6),
+                    Text('Photo & species info (Wikipedia)',
+                        style: TextStyle(
+                            color: HC.teal,
+                            fontSize: 12,
+                            decoration: TextDecoration.underline,
+                            decorationColor: HC.teal)),
+                  ],
+                ),
+              ),
+            ],
           ],
         ),
       ),

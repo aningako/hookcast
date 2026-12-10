@@ -11,6 +11,8 @@ class Species {
   final String bestWindow;
   final String hook; // suggested hook size
   final String sinker; // suggested sinker weight (grams)
+  final String imageUrl; // open-licensed photo (Wikimedia Commons)
+  final String wikiUrl; // species page for "learn more"
 
   // Preference weights (0..1 unless noted) used by SpeciesScore.
   final double lowLight; // likes dawn/dusk/night
@@ -31,6 +33,8 @@ class Species {
     required this.bestWindow,
     required this.hook,
     required this.sinker,
+    this.imageUrl = '',
+    this.wikiUrl = '',
     required this.lowLight,
     required this.tideMove,
     required this.idealWave,
@@ -53,6 +57,9 @@ const List<Species> zambalesSpecies = <Species>[
     bestWindow: 'Dawn & dusk on a moving tide',
     hook: '3/0–5/0 (strong)',
     sinker: '20–40 g (none when casting lures)',
+    imageUrl:
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Caranx_ignobilis.jpg/330px-Caranx_ignobilis.jpg',
+    wikiUrl: 'https://en.wikipedia.org/wiki/Giant_trevally',
     lowLight: 0.9, tideMove: 0.9, idealWave: 0.8, waveTol: 0.7,
     clarity: 0.3, amihan: 0.6, baseline: 55,
   ),
@@ -65,6 +72,9 @@ const List<Species> zambalesSpecies = <Species>[
     bestWindow: 'Tide change, night & low light',
     hook: '2/0–4/0 (worm/live)',
     sinker: '7–20 g (light, estuary)',
+    imageUrl:
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Lates_calcarifer%2C_2014-09-19a.jpg/330px-Lates_calcarifer%2C_2014-09-19a.jpg',
+    wikiUrl: 'https://en.wikipedia.org/wiki/Barramundi',
     lowLight: 1.0, tideMove: 1.0, idealWave: 0.3, waveTol: 0.5,
     clarity: -0.2, amihan: 0.2, baseline: 46,
   ),
@@ -77,6 +87,9 @@ const List<Species> zambalesSpecies = <Species>[
     bestWindow: 'Slack-to-moving tide, night',
     hook: '2/0–4/0 (short shank)',
     sinker: '20–40 g (hold near rocks)',
+    imageUrl:
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Baltimore_Aquarium_-_Mycteroperca_microlepis_-_05.jpg/330px-Baltimore_Aquarium_-_Mycteroperca_microlepis_-_05.jpg',
+    wikiUrl: 'https://en.wikipedia.org/wiki/Grouper',
     lowLight: 0.7, tideMove: 0.5, idealWave: 0.4, waveTol: 0.6,
     clarity: 0.1, amihan: 0.3, baseline: 50,
   ),
@@ -88,6 +101,9 @@ const List<Species> zambalesSpecies = <Species>[
     bestWindow: 'Night on a moving tide',
     hook: '2/0–4/0',
     sinker: '30–60 g (reach the bottom)',
+    imageUrl:
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Lutjanus_argentimaculatus_Taiwan.png/330px-Lutjanus_argentimaculatus_Taiwan.png',
+    wikiUrl: 'https://en.wikipedia.org/wiki/Mangrove_red_snapper',
     lowLight: 0.9, tideMove: 0.7, idealWave: 0.5, waveTol: 0.7,
     clarity: 0.2, amihan: 0.4, baseline: 45,
   ),
@@ -100,6 +116,9 @@ const List<Species> zambalesSpecies = <Species>[
     bestWindow: 'Early morning in clearer water',
     hook: '2/0–4/0 + wire trace',
     sinker: 'none–20 g (free-line or light)',
+    imageUrl:
+        'https://upload.wikimedia.org/wikipedia/commons/5/5e/Sccom_u0.gif',
+    wikiUrl: 'https://en.wikipedia.org/wiki/Narrow-barred_Spanish_mackerel',
     lowLight: 0.6, tideMove: 0.6, idealWave: 0.6, waveTol: 0.6,
     clarity: 1.0, amihan: 0.5, baseline: 40,
   ),
@@ -111,6 +130,9 @@ const List<Species> zambalesSpecies = <Species>[
     bestWindow: 'Daytime, calmer water',
     hook: '#8–#12 (small)',
     sinker: '5–15 g (light)',
+    imageUrl:
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/2_Siganus_rivulatus_Creta2011_7597c.JPG/330px-2_Siganus_rivulatus_Creta2011_7597c.JPG',
+    wikiUrl: 'https://en.wikipedia.org/wiki/Rabbitfish',
     lowLight: 0.2, tideMove: 0.4, idealWave: 0.3, waveTol: 0.4,
     clarity: 0.4, amihan: 0.1, baseline: 42,
   ),
@@ -122,6 +144,9 @@ const List<Species> zambalesSpecies = <Species>[
     bestWindow: 'Night, after rain, murky water',
     hook: '1/0–3/0',
     sinker: '15–30 g (anchor bottom)',
+    imageUrl:
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Clarias_batrachus-ZOO.Brno.jpg/330px-Clarias_batrachus-ZOO.Brno.jpg',
+    wikiUrl: 'https://en.wikipedia.org/wiki/Walking_catfish',
     lowLight: 0.8, tideMove: 0.5, idealWave: 0.2, waveTol: 0.4,
     clarity: -1.0, amihan: -0.1, baseline: 36,
   ),
@@ -133,6 +158,9 @@ const List<Species> zambalesSpecies = <Species>[
     bestWindow: 'Day or night on a moving tide',
     hook: '#4–#8 (small)',
     sinker: '15–30 g',
+    imageUrl:
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Nemipterus_furcosus_JNC1121.JPG/330px-Nemipterus_furcosus_JNC1121.JPG',
+    wikiUrl: 'https://en.wikipedia.org/wiki/Nemipterus',
     lowLight: 0.3, tideMove: 0.6, idealWave: 0.4, waveTol: 0.6,
     clarity: 0.2, amihan: 0.2, baseline: 38,
   ),
@@ -144,6 +172,9 @@ const List<Species> zambalesSpecies = <Species>[
     bestWindow: 'Daytime, moving tide',
     hook: '#6–#10 (small)',
     sinker: '10–20 g',
+    imageUrl:
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Scatophagus_argus.jpg/330px-Scatophagus_argus.jpg',
+    wikiUrl: 'https://en.wikipedia.org/wiki/Scatophagus_argus',
     lowLight: 0.3, tideMove: 0.5, idealWave: 0.3, waveTol: 0.4,
     clarity: 0.1, amihan: 0.1, baseline: 33,
   ),
@@ -155,6 +186,9 @@ const List<Species> zambalesSpecies = <Species>[
     bestWindow: 'Daytime, calmer water',
     hook: '#4–#8 (small)',
     sinker: '10–20 g',
+    imageUrl:
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Stoplight-parrotfish.jpg/330px-Stoplight-parrotfish.jpg',
+    wikiUrl: 'https://en.wikipedia.org/wiki/Parrotfish',
     lowLight: 0.2, tideMove: 0.4, idealWave: 0.3, waveTol: 0.4,
     clarity: 0.4, amihan: 0.1, baseline: 32,
   ),

@@ -67,10 +67,13 @@ flutter build web --release      # Web
 - [ ] AI narrative read via the Claude API
 - [ ] Catch log (species, size, photo, conditions-at-catch)
 - [ ] GPS "my location" spot + saved custom spots
-- [ ] Real species photos (open-licensed) alongside the painted portraits
+- [x] Real species photos (open-licensed) alongside the painted portraits
 
 ## Credits
 
 Made by **aning**. Fishing grounds: Olongapo / Subic Bay Freeport → Iba, Zambales.
+
+- Marine & weather data: [Open-Meteo](https://open-meteo.com) (free, no key).
+- Species photos: [Wikimedia Commons](https://commons.wikimedia.org) contributors, loaded on demand from the species' Wikipedia page (tap "Photo & species info"). Painted fish portraits render offline when a photo isn't available.
 
 Licensed under the [MIT License](LICENSE).

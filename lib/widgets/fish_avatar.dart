@@ -7,21 +7,40 @@ import '../theme.dart';
 class FishAvatar extends StatelessWidget {
   final String seed; // species name → stable color + shape variation
   final double size;
-  const FishAvatar(this.seed, {this.size = 44, super.key});
+  final String imageUrl; // optional open-licensed photo; falls back to paint
+  const FishAvatar(this.seed, {this.size = 44, this.imageUrl = '', super.key});
 
   @override
   Widget build(BuildContext context) {
     final h = seed.codeUnits.fold<int>(7, (a, c) => (a * 31 + c) & 0x7fffffff);
     final color = _palette[h % _palette.length];
     final belly = (h ~/ 7) % 2 == 0; // small shape variety
+    final radius = BorderRadius.circular(size * 0.28);
+    final painted = CustomPaint(
+      size: Size(size, size),
+      painter: _FishPainter(color, belly),
+    );
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.16),
-        borderRadius: BorderRadius.circular(size * 0.28),
+        borderRadius: radius,
       ),
-      child: CustomPaint(painter: _FishPainter(color, belly)),
+      clipBehavior: Clip.antiAlias,
+      child: imageUrl.isEmpty
+          ? painted
+          : Image.network(
+              imageUrl,
+              fit: BoxFit.cover,
+              width: size,
+              height: size,
+              // Painted fish while loading and if the photo can't be fetched
+              // (offline / desktop without network) — graceful either way.
+              loadingBuilder: (c, child, p) =>
+                  p == null ? child : painted,
+              errorBuilder: (c, e, s) => painted,
+            ),
     );
   }
 
