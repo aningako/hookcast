@@ -137,10 +137,12 @@ class _TodayScreenState extends State<TodayScreen> {
                       ),
                   ],
                   onChanged: (s) {
-                    if (s != null) setState(() {
+                    if (s != null) {
+                      setState(() {
                       _spot = s;
                       _future = _load();
                     });
+                    }
                   },
                 ),
               ),
@@ -246,9 +248,9 @@ class _TodayScreenState extends State<TodayScreen> {
               ),
             ),
             const SizedBox(height: 6),
-            Row(
+            const Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: const [
+              children: [
                 Text('12a', style: TextStyle(color: HC.slate, fontSize: 11)),
                 Text('6a', style: TextStyle(color: HC.slate, fontSize: 11)),
                 Text('12p', style: TextStyle(color: HC.slate, fontSize: 11)),
@@ -265,8 +267,8 @@ class _TodayScreenState extends State<TodayScreen> {
   Color _barColor(int s) {
     if (s >= 70) return HC.sunrise;
     if (s >= 50) return HC.teal;
-    if (s >= 35) return HC.teal.withOpacity(0.55);
-    return HC.slate.withOpacity(0.4);
+    if (s >= 35) return HC.teal.withValues(alpha: 0.55);
+    return HC.slate.withValues(alpha: 0.4);
   }
 
   Widget _windowsCard(_Forecast f) {
@@ -291,8 +293,8 @@ class _TodayScreenState extends State<TodayScreen> {
                           const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
                       decoration: BoxDecoration(
                         color: p.kind == 'Major'
-                            ? HC.sunrise.withOpacity(0.18)
-                            : HC.teal.withOpacity(0.18),
+                            ? HC.sunrise.withValues(alpha: 0.18)
+                            : HC.teal.withValues(alpha: 0.18),
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text(p.kind,
@@ -324,8 +326,8 @@ class _TodayScreenState extends State<TodayScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: const [
+            const Row(
+              children: [
                 Icon(Icons.auto_awesome, color: HC.sunrise, size: 18),
                 SizedBox(width: 8),
                 Text('HookCast read',
