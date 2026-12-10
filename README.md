@@ -15,6 +15,7 @@ Built with Flutter — runs on **Android and iOS** from one codebase.
 - **Live conditions** — air temp, wind, pressure, surf height, sea temp.
 - **Spot picker** — Malawaan Park, Subic Bay Freeport, Camayan/Triboa, Morong (Bataan), Pundaquit, Botolan, Iba.
 - **HookCast read** — a plain-language summary of the day (rule-based preview; AI narrative coming).
+- **What's Biting** — target species for your coast (talakitok, apahap, lapu-lapu, maya-maya, tangigue and more), each scored for today's conditions, with the lures, bait and technique that work.
 
 ## Data sources
 
