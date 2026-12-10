@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../app_info.dart';
 import '../theme.dart';
 
 /// About & Help — what HookCast is, how to use it, credits, and a Ko-fi link
@@ -44,7 +46,7 @@ class AboutView extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 4),
-          const Text('Know when they bite.  ·  v0.1.0',
+          const Text('Know when they bite.  ·  v$appVersion  ·  by $appAuthor',
               style: TextStyle(color: HC.slate, fontSize: 13)),
           const SizedBox(height: 18),
 
@@ -75,6 +77,44 @@ class AboutView extends StatelessWidget {
               ],
             ),
           ),
+
+          // Web only: grab the Android app.
+          if (kIsWeb)
+            Card(
+              color: HC.sunrise.withValues(alpha: 0.10),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Row(
+                      children: [
+                        Icon(Icons.android, color: HC.sunrise, size: 18),
+                        SizedBox(width: 8),
+                        Text('Get it on your phone',
+                            style: TextStyle(
+                                color: HC.sand,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700)),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      'Running HookCast in a browser? Install the Android app '
+                      'for offline access and a native feel.',
+                      style: TextStyle(
+                          color: HC.sand, fontSize: 13.5, height: 1.45),
+                    ),
+                    const SizedBox(height: 12),
+                    FilledButton.icon(
+                      onPressed: () => _open(apkDownloadUrl),
+                      icon: const Icon(Icons.download, size: 18),
+                      label: const Text('Download the Android app (APK)'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
 
           // Ko-fi donate.
           Card(

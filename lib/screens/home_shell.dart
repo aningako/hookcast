@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../app_info.dart';
 import '../models/conditions.dart';
 import '../models/forecast.dart';
 import '../models/spot.dart';
@@ -33,6 +34,51 @@ class _HomeShellState extends State<HomeShell> {
   void initState() {
     super.initState();
     _future = _load();
+    if (isMobilePlatform) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _showWelcome());
+    }
+  }
+
+  Future<void> _showWelcome() async {
+    if (!mounted) return;
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: true,
+      builder: (ctx) {
+        final cs = Theme.of(ctx).colorScheme;
+        return AlertDialog(
+          icon: const Text('🎣', style: TextStyle(fontSize: 40)),
+          title: const Text('Welcome to HookCast'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                'Salamat for installing, bro! Watch the bite windows, '
+                'match the spot, and tight lines out there.',
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 16),
+              Text(
+                'Made by $appAuthor  ·  v$appVersion',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: cs.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ),
+          actionsAlignment: MainAxisAlignment.center,
+          actions: [
+            FilledButton.icon(
+              onPressed: () => Navigator.of(ctx).pop(),
+              icon: const Icon(Icons.phishing),
+              label: const Text('Fish on!'),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   Future<Forecast> _load() async {
