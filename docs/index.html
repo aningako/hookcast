@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HookCast — Know when they bite</title>
+<meta name="description" content="HookCast is a surf & shore fishing forecast for the Subic Bay Freeport and the Zambales–Bataan coast: solunar bite windows, live tides, 7-day outlook, fish scoring, rig & knot guides." />
+<meta property="og:title" content="HookCast — Know when they bite" />
+<meta property="og:description" content="Surf & shore fishing forecast for the Zambales–Bataan coast. Solunar bite windows, live tides, fish scoring, rig & knot guides." />
+<meta property="og:type" content="website" />
+<style>
+  :root{
+    --ocean:#0B2A3A; --panel:#0E4252; --teal:#12A3B5;
+    --sunrise:#FF7A4D; --sand:#F4EFE7; --slate:#9DB4BF; --line:#1C5568;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(1200px 600px at 70% -10%, #0f3348 0%, var(--ocean) 55%);
+    color:var(--sand);line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  header{padding:22px 0;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.5px}
+  .brand .hook{color:var(--sunrise);font-size:26px}
+  .brand .cast{color:var(--sunrise)}
+  nav a{color:var(--slate);text-decoration:none;margin-left:18px;font-size:14px}
+  nav a:hover{color:var(--sand)}
+  .hero{padding:56px 0 40px;text-align:center}
+  .hero h1{font-size:clamp(34px,6vw,58px);font-weight:800;letter-spacing:-1.5px;line-height:1.05}
+  .hero h1 .cast{color:var(--sunrise)}
+  .tag{color:var(--slate);font-size:clamp(16px,2.6vw,20px);margin-top:14px}
+  .sub{color:var(--slate);max-width:620px;margin:16px auto 0;font-size:15px}
+  .cta{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;
+    text-decoration:none;font-weight:700;font-size:15px;border:1px solid transparent}
+  .btn-primary{background:var(--sunrise);color:var(--ocean)}
+  .btn-ghost{border-color:var(--line);color:var(--sand)}
+  .btn-kofi{background:var(--teal);color:var(--ocean)}
+  .btn:hover{transform:translateY(-1px)}
+  .platforms{margin-top:26px;color:var(--slate);font-size:13px;letter-spacing:.4px}
+  section{padding:38px 0}
+  h2{font-size:24px;letter-spacing:-.5px;margin-bottom:6px}
+  .lead{color:var(--slate);margin-bottom:22px;font-size:15px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .card{background:rgba(14,66,82,.6);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h3{font-size:16px;margin-bottom:6px}
+  .card h3 .i{color:var(--sunrise);margin-right:7px}
+  .card p{color:var(--slate);font-size:13.5px}
+  .steps{counter-reset:s;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .step{background:rgba(14,66,82,.4);border:1px solid var(--line);border-radius:12px;padding:16px;position:relative}
+  .step::before{counter-increment:s;content:counter(s);display:inline-flex;align-items:center;justify-content:center;
+    width:26px;height:26px;border-radius:50%;background:var(--teal);color:var(--ocean);font-weight:800;font-size:13px;margin-bottom:8px}
+  .step b{display:block;margin-bottom:3px}
+  .step span{color:var(--slate);font-size:13px}
+  pre{background:#07202c;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;
+    color:var(--sand);font-size:13px;margin-top:8px}
+  .support{background:linear-gradient(90deg, rgba(255,122,77,.14), rgba(18,163,181,.12));
+    border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center}
+  .support h2{color:var(--sand)}
+  footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--slate);font-size:13px;text-align:center}
+  footer a{color:var(--teal);text-decoration:none}
+  .disc{font-size:12px;color:var(--slate);margin-top:10px;font-style:italic}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="hook">🎣</span>Hook<span class="cast">Cast</span></div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#run">Run it</a>
+      <a href="https://github.com/aningako/hookcast">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Know when they <span class="cast">bite</span>.</h1>
+    <p class="tag">Surf &amp; shore fishing forecast for the Subic Bay Freeport and the Zambales–Bataan coast.</p>
+    <p class="sub">HookCast fuses solunar feeding times, live tides, swell, wind and barometric pressure into an hourly bite window — then ranks the fish most likely to be on at your spot, with the rig, bait and knots to use.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/aningako/hookcast">⭐ View on GitHub</a>
+      <a class="btn btn-ghost" href="#run">Run it</a>
+      <a class="btn btn-kofi" href="https://ko-fi.com/aningako">☕ Support on Ko-fi</a>
+    </div>
+    <div class="platforms">Android · iOS · Windows · macOS · Linux · Web — one Flutter codebase</div>
+  </div>
+
+  <section id="features">
+    <h2>What it does</h2>
+    <p class="lead">Everything an angler checks before heading out, in one screen.</p>
+    <div class="grid">
+      <div class="card"><h3><span class="i">⏱️</span>Bite window</h3><p>An hourly 0–100 bite score for the day from solunar majors/minors, twilight, barometric trend and swell.</p></div>
+      <div class="card"><h3><span class="i">🌊</span>Live tides</h3><p>Real high/low times, current height and whether the tide is running or near slack — feeding the bite &amp; fish scores (WorldTides).</p></div>
+      <div class="card"><h3><span class="i">🐟</span>What's biting</h3><p>Ten local species scored for the day &amp; your spot, each with a photo, habitat, technique, hook size, sinker and bait.</p></div>
+      <div class="card"><h3><span class="i">🗓️</span>7-day outlook</h3><p>A daily bite rating, best window, moon phase and top fish for the week ahead at the selected spot.</p></div>
+      <div class="card"><h3><span class="i">📍</span>Spot-aware</h3><p>Reef point, river mouth, breakwater or surf beach — the water type reshapes which fish come up and the local tips.</p></div>
+      <div class="card"><h3><span class="i">🪢</span>Knot guide</h3><p>FG, Uni, Non-Slip Loop, Palomar &amp; Improved Clinch — each with an animated diagram and step-by-step tying.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <p class="lead">No guesswork, no paywall — free data, computed for your coast.</p>
+    <div class="steps">
+      <div class="step"><b>Pick your spot</b><span>From Malawaan Park and the SBFZ out to Pundaquit, Botolan and Iba.</span></div>
+      <div class="step"><b>Read the window</b><span>See the hourly bite curve, feeding periods and the plain-language "HookCast read".</span></div>
+      <div class="step"><b>Match the fish</b><span>Check what's biting, grab the right rig &amp; knot, and go when the tide moves.</span></div>
+    </div>
+  </section>
+
+  <section id="run">
+    <h2>Run it</h2>
+    <p class="lead">Built with Flutter. Clone, add a free tide key (optional), and run.</p>
+    <pre>git clone https://github.com/aningako/hookcast
+cd hookcast
+flutter create .                 # regenerate platform runners
+cp lib/secrets.dart.example lib/secrets.dart   # add a WorldTides key (optional)
+flutter pub get
+flutter run                      # or -d chrome / windows / macos / linux</pre>
+  </section>
+
+  <section>
+    <div class="support">
+      <h2>Support HookCast</h2>
+      <p class="lead" style="margin:10px 0 16px">HookCast is free and open source, made by one angler. If it helps you land more fish, you can buy me a coffee — salamat! 🎣</p>
+      <a class="btn btn-kofi" href="https://ko-fi.com/aningako">☕ Donate on Ko-fi</a>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    Made by <b>aning</b> · Olongapo, Zambales ·
+    <a href="https://github.com/aningako/hookcast">Source on GitHub</a><br>
+    Data: <a href="https://open-meteo.com">Open-Meteo</a> ·
+    <a href="https://www.worldtides.info">WorldTides</a> ·
+    photos from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>
+    <div class="disc">Forecasts are guidance, not guarantees — check local conditions and regulations, and fish safely.</div>
+  </div>
+</footer>
+</body>
+</html>
