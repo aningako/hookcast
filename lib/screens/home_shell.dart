@@ -7,6 +7,7 @@ import '../services/open_meteo_service.dart';
 import '../services/outlook_service.dart';
 import '../services/solunar_service.dart';
 import '../theme.dart';
+import 'about_view.dart';
 import 'fish_view.dart';
 import 'knots_view.dart';
 import 'outlook_view.dart';
@@ -73,7 +74,16 @@ class _HomeShellState extends State<HomeShell> {
             ),
           ],
         ),
-        actions: [_spotMenu()],
+        actions: [
+          _spotMenu(),
+          IconButton(
+            icon: const Icon(Icons.favorite_outline, color: HC.sand),
+            tooltip: 'About & support',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const AboutView()),
+            ),
+          ),
+        ],
       ),
       body: FutureBuilder<Forecast>(
         future: _future,

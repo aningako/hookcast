@@ -1,5 +1,6 @@
 import '../models/conditions.dart';
 import '../models/species.dart';
+import '../models/spot.dart';
 import 'solunar_service.dart';
 
 class RankedSpecies {
@@ -21,6 +22,7 @@ class SpeciesScore {
     SolunarDay sol,
     Conditions wx,
     DateTime dayStart,
+    Spot spot,
   ) {
     final avg = _avgWave(wx, dayStart);
     // Spring tides near new & full moon → stronger movement.
@@ -29,6 +31,18 @@ class SpeciesScore {
     final clearScore = (1 - (avg / 1.5)).clamp(0.0, 1.0);
     final month = dayStart.month;
     final isAmihan = month == 12 || month <= 2;
+
+    // How well each species' preferred water matches this spot. Centered below
+    // so the spot re-orders the list instead of inflating every score.
+    final spotMatch = <Species, double>{};
+    for (final sp in zambalesSpecies) {
+      double dot = 0;
+      spot.habitat.forEach((k, v) => dot += v * (sp.habitats[k] ?? 0));
+      spotMatch[sp] = dot;
+    }
+    final meanMatch = spotMatch.values.isEmpty
+        ? 0.0
+        : spotMatch.values.reduce((a, b) => a + b) / spotMatch.length;
 
     final ranked = <RankedSpecies>[];
     for (final sp in zambalesSpecies) {
@@ -43,6 +57,9 @@ class SpeciesScore {
 
       s += isAmihan ? sp.amihan * 12 : -sp.amihan * 4;
       s += sp.clarity * (clearScore - 0.5) * 16;
+
+      // Spot/habitat fit (centered): the biggest lever for "depends on spot".
+      s += ((spotMatch[sp] ?? 0) - meanMatch) * 26;
 
       ranked.add(RankedSpecies(sp, s.clamp(0, 100).round()));
     }

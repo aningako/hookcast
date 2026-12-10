@@ -17,7 +17,7 @@ class OutlookService {
       final day = base.add(Duration(days: i));
       final sol = SolunarService.computeDay(day, spot.lat, spot.lon);
       final bite = BiteScore.compute(sol, wx, day, spot);
-      final species = SpeciesScore.rank(sol, wx, day);
+      final species = SpeciesScore.rank(sol, wx, day, spot);
 
       // Headline = mostly the day's peak, nudged by the overall level so days
       // separate instead of all pinning near the same best-hour value.

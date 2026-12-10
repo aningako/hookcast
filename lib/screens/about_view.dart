@@ -1,0 +1,226 @@
+import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../theme.dart';
+
+/// About & Help — what HookCast is, how to use it, credits, and a Ko-fi link
+/// for anyone who wants to support the app.
+class AboutView extends StatelessWidget {
+  const AboutView({super.key});
+
+  static const _kofi = 'https://ko-fi.com/aningako';
+  static const _github = 'https://github.com/aningako/hookcast';
+
+  Future<void> _open(String url) =>
+      launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('About & Help',
+            style: TextStyle(color: HC.sand, fontWeight: FontWeight.w700)),
+        iconTheme: const IconThemeData(color: HC.sand),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.phishing, color: HC.sunrise, size: 30),
+              const SizedBox(width: 10),
+              RichText(
+                text: const TextSpan(
+                  style: TextStyle(
+                      fontSize: 26,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -0.5),
+                  children: [
+                    TextSpan(text: 'Hook', style: TextStyle(color: HC.sand)),
+                    TextSpan(text: 'Cast', style: TextStyle(color: HC.sunrise)),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          const Text('Know when they bite.  ·  v0.1.0',
+              style: TextStyle(color: HC.slate, fontSize: 13)),
+          const SizedBox(height: 18),
+
+          _card(
+            icon: Icons.info_outline,
+            title: 'What it is',
+            child: const Text(
+              'HookCast is a surf & shore fishing forecast for the Subic Bay '
+              'Freeport and the Zambales–Bataan coast. It blends solunar '
+              'feeding times, swell, wind and barometric pressure into an '
+              'hourly bite window, ranks the fish most likely to be on, and '
+              'gives you a 7-day outlook, rig tips and knot guides.',
+              style: TextStyle(color: HC.sand, fontSize: 13.5, height: 1.5),
+            ),
+          ),
+
+          _card(
+            icon: Icons.menu_book_outlined,
+            title: 'How to use it',
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _Help('Today', 'Live conditions, the hourly bite chart and feeding periods for today.'),
+                _Help('Fish', 'What’s biting near your spot — tap a fish for where, how, hook, sinker, lures & bait.'),
+                _Help('7-Day', 'A daily bite rating, best window and top fish for the next week.'),
+                _Help('Knots', 'FG, Uni, loop, Palomar & clinch — animated, step by step.'),
+                _Help('Spot picker', 'Tap the place name in the top bar to switch spots. Pull down to refresh.'),
+              ],
+            ),
+          ),
+
+          // Ko-fi donate.
+          Card(
+            color: HC.sunrise.withValues(alpha: 0.14),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Row(
+                    children: [
+                      Icon(Icons.favorite, color: HC.sunrise, size: 18),
+                      SizedBox(width: 8),
+                      Text('Support HookCast',
+                          style: TextStyle(
+                              color: HC.sand,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700)),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'HookCast is free and made by one angler. If it helps you '
+                    'land more fish, you can buy me a coffee — salamat! 🎣',
+                    style:
+                        TextStyle(color: HC.sand, fontSize: 13.5, height: 1.45),
+                  ),
+                  const SizedBox(height: 12),
+                  FilledButton.icon(
+                    style: FilledButton.styleFrom(
+                        backgroundColor: HC.sunrise,
+                        foregroundColor: HC.deepOcean),
+                    onPressed: () => _open(_kofi),
+                    icon: const Icon(Icons.coffee, size: 18),
+                    label: const Text('Donate on Ko-fi'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+          _card(
+            icon: Icons.handshake_outlined,
+            title: 'Credits',
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  '• Marine & weather data: Open-Meteo (free, no key)\n'
+                  '• Species photos: Wikimedia Commons contributors\n'
+                  '• Solunar: Schlyter low-precision sun/moon ephemeris',
+                  style:
+                      TextStyle(color: HC.sand, fontSize: 13, height: 1.6),
+                ),
+                const SizedBox(height: 10),
+                InkWell(
+                  onTap: () => _open(_github),
+                  child: const Row(
+                    children: [
+                      Icon(Icons.code, size: 15, color: HC.teal),
+                      SizedBox(width: 6),
+                      Text('Source on GitHub',
+                          style: TextStyle(
+                              color: HC.teal,
+                              fontSize: 13,
+                              decoration: TextDecoration.underline,
+                              decorationColor: HC.teal)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: 4),
+          const Text(
+            'Forecasts are guidance, not guarantees — always check local '
+            'conditions and regulations, and fish safely.',
+            style: TextStyle(
+                color: HC.slate, fontSize: 11.5, fontStyle: FontStyle.italic),
+          ),
+          const SizedBox(height: 12),
+          const Center(
+            child: Text('Made by aning · Olongapo, Zambales',
+                style: TextStyle(color: HC.slate, fontSize: 12)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _card(
+      {required IconData icon,
+      required String title,
+      required Widget child}) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(icon, color: HC.sunrise, size: 18),
+                const SizedBox(width: 8),
+                Text(title,
+                    style: const TextStyle(
+                        color: HC.sand,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600)),
+              ],
+            ),
+            const SizedBox(height: 10),
+            child,
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Help extends StatelessWidget {
+  final String tab;
+  final String desc;
+  const _Help(this.tab, this.desc);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 68,
+            child: Text(tab,
+                style: const TextStyle(
+                    color: HC.teal, fontSize: 12.5, fontWeight: FontWeight.w700)),
+          ),
+          Expanded(
+            child: Text(desc,
+                style: const TextStyle(
+                    color: HC.sand, fontSize: 12.5, height: 1.4)),
+          ),
+        ],
+      ),
+    );
+  }
+}

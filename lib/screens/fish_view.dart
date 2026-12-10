@@ -10,9 +10,11 @@ class FishView extends StatelessWidget {
   final Forecast f;
   const FishView(this.f, {super.key});
 
+  bool get _isAmihan => f.dayStart.month == 12 || f.dayStart.month <= 2;
+
   @override
   Widget build(BuildContext context) {
-    final ranked = SpeciesScore.rank(f.sol, f.wx, f.dayStart);
+    final ranked = SpeciesScore.rank(f.sol, f.wx, f.dayStart, f.spot);
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
       children: [
@@ -187,22 +189,26 @@ class FishView extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Row(
+            Row(
               children: [
-                Icon(Icons.tips_and_updates_outlined,
+                const Icon(Icons.tips_and_updates_outlined,
                     color: HC.sunrise, size: 18),
-                SizedBox(width: 8),
-                Text('Local tips',
-                    style: TextStyle(
-                        color: HC.sand,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600)),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text('Tips for ${f.spot.name}',
+                      style: const TextStyle(
+                          color: HC.sand,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600)),
+                ),
               ],
             ),
             const SizedBox(height: 10),
-            _tip('It’s amihan season (Dec–Feb): NE wind, cooler, clearer water — prime for talakitok and tangigue off the points.'),
-            _tip('Work the SBFZ breakwaters and Malawaan Park waterfront for grouper and snapper on a bottom rig at night.'),
-            _tip('Hit the Kalaklan / Sta. Rita river mouths on a tide change for apahap (barramundi) with soft plastics.'),
+            // Spot-specific tips first…
+            for (final t in f.spot.tips) _tip(t),
+            // …then the general ones that apply up and down this coast.
+            if (_isAmihan)
+              _tip('It’s amihan season (Dec–Feb): NE wind, cooler, clearer water — prime for talakitok and tangigue off the points.'),
             _tip('Fish the moving tide — the hour each side of high and low usually beats dead slack water.'),
             _tip('Match the solunar window on the Today tab with dawn or dusk for the strongest bite.'),
           ],
