@@ -1,9 +1,13 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../app_info.dart';
+import '../services/update_service.dart';
 import '../theme.dart';
+import '../util/tv_check.dart';
+import '../widgets/update_dialog.dart';
 
 /// About & Help — what HookCast is, how to use it, credits, and a Ko-fi link
 /// for anyone who wants to support the app.
@@ -15,6 +19,56 @@ class AboutView extends StatelessWidget {
 
   Future<void> _open(String url) =>
       launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+
+  /// Opens [url]; on a smart TV shows a QR code to scan with a phone instead
+  /// (some sites, like Ko-fi, crash the TV's built-in browser engine).
+  Future<void> _openOrQr(BuildContext context, String url, String what) async {
+    if (!isSmartTv) return _open(url);
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(what, textAlign: TextAlign.center),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              color: Colors.white,
+              padding: const EdgeInsets.all(12),
+              child: QrImageView(data: url, size: 240),
+            ),
+            const SizedBox(height: 12),
+            const Text('Scan with your phone camera', textAlign: TextAlign.center),
+            const SizedBox(height: 4),
+            Text(url.replaceFirst('https://', ''),
+                style: const TextStyle(fontSize: 13, color: HC.slate)),
+          ],
+        ),
+        actionsAlignment: MainAxisAlignment.center,
+        actions: [
+          FilledButton(
+            autofocus: true,
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('Close'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _checkUpdates(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.showSnackBar(
+        const SnackBar(content: Text('Checking for updates…'), duration: Duration(seconds: 2)));
+    final info = await UpdateService().check();
+    if (!context.mounted) return;
+    messenger.hideCurrentSnackBar();
+    if (info != null) {
+      await showUpdateDialog(context, info);
+    } else {
+      messenger.showSnackBar(SnackBar(
+          content: Text("You're on the latest version (v$appVersion).")));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -116,6 +170,27 @@ class AboutView extends StatelessWidget {
               ),
             ),
 
+          if (UpdateService.supported)
+            _card(
+              icon: Icons.system_update,
+              title: 'Updates',
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('You have HookCast v$appVersion. The app checks for a '
+                      'new version each time it opens.',
+                      style: const TextStyle(
+                          color: HC.sand, fontSize: 13.5, height: 1.45)),
+                  const SizedBox(height: 10),
+                  OutlinedButton.icon(
+                    onPressed: () => _checkUpdates(context),
+                    icon: const Icon(Icons.refresh, size: 18),
+                    label: const Text('Check for updates'),
+                  ),
+                ],
+              ),
+            ),
+
           // Ko-fi donate.
           Card(
             color: HC.sunrise.withValues(alpha: 0.14),
@@ -147,7 +222,7 @@ class AboutView extends StatelessWidget {
                     style: FilledButton.styleFrom(
                         backgroundColor: HC.sunrise,
                         foregroundColor: HC.deepOcean),
-                    onPressed: () => _open(_kofi),
+                    onPressed: () => _openOrQr(context, _kofi, 'Donate on Ko-fi'),
                     icon: const Icon(Icons.coffee, size: 18),
                     label: const Text('Donate on Ko-fi'),
                   ),
@@ -171,7 +246,7 @@ class AboutView extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 InkWell(
-                  onTap: () => _open(_github),
+                  onTap: () => _openOrQr(context, _github, 'HookCast on GitHub'),
                   child: const Row(
                     children: [
                       Icon(Icons.code, size: 15, color: HC.teal),

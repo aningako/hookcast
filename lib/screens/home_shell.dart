@@ -10,6 +10,8 @@ import '../services/open_meteo_service.dart';
 import '../services/outlook_service.dart';
 import '../services/solunar_service.dart';
 import '../services/tides_service.dart';
+import '../services/update_service.dart';
+import '../widgets/update_dialog.dart';
 import '../theme.dart';
 import 'about_view.dart';
 import 'fish_view.dart';
@@ -34,9 +36,18 @@ class _HomeShellState extends State<HomeShell> {
   void initState() {
     super.initState();
     _future = _load();
-    if (isMobilePlatform) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _showWelcome());
-    }
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (isMobilePlatform) await _showWelcome();
+      await _checkForUpdate();
+    });
+  }
+
+  /// Quietly asks GitHub for a newer release; if there is one, asks the user
+  /// whether to update now or later.
+  Future<void> _checkForUpdate() async {
+    final info = await UpdateService().check();
+    if (info == null || !mounted) return;
+    await showUpdateDialog(context, info);
   }
 
   Future<void> _showWelcome() async {
