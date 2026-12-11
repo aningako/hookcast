@@ -8,6 +8,19 @@ Built with Flutter — one codebase, runs on **Android, iOS, Windows, macOS, Lin
 
 ---
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/today.png" width="180" alt="Today: conditions and bite window">
+  <img src="docs/screenshots/hookcast-read.png" width="180" alt="AI HookCast read">
+  <img src="docs/screenshots/fish.png" width="180" alt="What's biting">
+</p>
+<p align="center">
+  <img src="docs/screenshots/7-day.png" width="180" alt="7-day outlook">
+  <img src="docs/screenshots/knots.png" width="180" alt="Knot guide">
+  <img src="docs/screenshots/feedback.png" width="180" alt="Send feedback">
+</p>
+
 ## Features (v0.1 MVP)
 
 - **Today's bite window** — an hourly 0–100 bite score across the day.
@@ -76,9 +89,9 @@ flutter build web --release      # Web
 - [x] Windows installer and Linux packages (.deb + portable) alongside the Android APK
 - [x] In-app update checker — asks to update now or later when a new release is out
 - [x] Smart-TV friendly: outside links show a QR code to scan with your phone
-- [ ] Feedback box — send feedback from the app; approved comments shown on the website
+- [x] Feedback box — send feedback from the app; approved comments shown on the website
 - [ ] iOS app (iPhone / iPad)
-- [ ] AI narrative read via the Claude API
+- [x] AI "HookCast read" (Gemini) written from the day's live data
 - [ ] Catch log (species, size, photo, conditions-at-catch)
 - [ ] GPS "my location" spot + saved custom spots
 

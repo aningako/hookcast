@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../models/conditions.dart';
 import '../models/forecast.dart';
 import '../services/bite_score.dart';
+import '../services/ai_read_service.dart';
 import '../theme.dart';
 
 class TodayView extends StatelessWidget {
@@ -321,18 +322,35 @@ class TodayView extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 10),
-            Text(f.bite.summary,
-                style:
-                    const TextStyle(color: HC.sand, fontSize: 14, height: 1.45)),
-            const SizedBox(height: 10),
-            Text(
-                f.tides != null
-                    ? 'Rule-based read with live tides. AI narrative coming next.'
-                    : 'Rule-based read. Add a WorldTides key for tides; AI narrative next.',
-                style: const TextStyle(
-                    color: HC.slate,
-                    fontSize: 11,
-                    fontStyle: FontStyle.italic)),
+            FutureBuilder<String?>(
+              future: AiReadService().fetch(f),
+              builder: (context, snap) {
+                final ai = snap.data;
+                final waiting = AiReadService.enabled &&
+                    snap.connectionState == ConnectionState.waiting;
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(ai ?? f.bite.summary,
+                        style: const TextStyle(
+                            color: HC.sand, fontSize: 14, height: 1.45)),
+                    const SizedBox(height: 10),
+                    Text(
+                        waiting
+                            ? 'Writing the AI read…'
+                            : ai != null
+                                ? 'AI read (Gemini) from today\'s live data — always check conditions yourself.'
+                                : f.tides != null
+                                    ? 'Rule-based read with live tides.'
+                                    : 'Rule-based read.',
+                        style: const TextStyle(
+                            color: HC.slate,
+                            fontSize: 11,
+                            fontStyle: FontStyle.italic)),
+                  ],
+                );
+              },
+            ),
           ],
         ),
       ),

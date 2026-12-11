@@ -4,9 +4,12 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../app_info.dart';
+import '../services/feedback_service.dart';
+import '../services/stats_service.dart';
 import '../services/update_service.dart';
 import '../theme.dart';
 import '../util/tv_check.dart';
+import '../widgets/feedback_dialog.dart';
 import '../widgets/update_dialog.dart';
 
 /// About & Help — what HookCast is, how to use it, credits, and a Ko-fi link
@@ -37,7 +40,8 @@ class AboutView extends StatelessWidget {
               child: QrImageView(data: url, size: 240),
             ),
             const SizedBox(height: 12),
-            const Text('Scan with your phone camera', textAlign: TextAlign.center),
+            const Text('Scan with your phone camera',
+                textAlign: TextAlign.center),
             const SizedBox(height: 4),
             Text(url.replaceFirst('https://', ''),
                 style: const TextStyle(fontSize: 13, color: HC.slate)),
@@ -57,8 +61,9 @@ class AboutView extends StatelessWidget {
 
   Future<void> _checkUpdates(BuildContext context) async {
     final messenger = ScaffoldMessenger.of(context);
-    messenger.showSnackBar(
-        const SnackBar(content: Text('Checking for updates…'), duration: Duration(seconds: 2)));
+    messenger.showSnackBar(const SnackBar(
+        content: Text('Checking for updates…'),
+        duration: Duration(seconds: 2)));
     final info = await UpdateService().check();
     if (!context.mounted) return;
     messenger.hideCurrentSnackBar();
@@ -123,11 +128,16 @@ class AboutView extends StatelessWidget {
             child: const Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _Help('Today', 'Live conditions, the hourly bite chart and feeding periods for today.'),
-                _Help('Fish', 'What’s biting near your spot — tap a fish for where, how, hook, sinker, lures & bait.'),
-                _Help('7-Day', 'A daily bite rating, best window and top fish for the next week.'),
-                _Help('Knots', 'FG, Uni, loop, Palomar & clinch — animated, step by step.'),
-                _Help('Spot picker', 'Tap the place name in the top bar to switch spots. Pull down to refresh.'),
+                _Help('Today',
+                    'Live conditions, the hourly bite chart and feeding periods for today.'),
+                _Help('Fish',
+                    'What’s biting near your spot — tap a fish for where, how, hook, sinker, lures & bait.'),
+                _Help('7-Day',
+                    'A daily bite rating, best window and top fish for the next week.'),
+                _Help('Knots',
+                    'FG, Uni, loop, Palomar & clinch — animated, step by step.'),
+                _Help('Spot picker',
+                    'Tap the place name in the top bar to switch spots. Pull down to refresh.'),
               ],
             ),
           ),
@@ -177,7 +187,8 @@ class AboutView extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('You have HookCast v$appVersion. The app checks for a '
+                  Text(
+                      'You have HookCast v$appVersion. The app checks for a '
                       'new version each time it opens.',
                       style: const TextStyle(
                           color: HC.sand, fontSize: 13.5, height: 1.45)),
@@ -186,6 +197,66 @@ class AboutView extends StatelessWidget {
                     onPressed: () => _checkUpdates(context),
                     icon: const Icon(Icons.refresh, size: 18),
                     label: const Text('Check for updates'),
+                  ),
+                ],
+              ),
+            ),
+
+          FutureBuilder<int?>(
+            future: StatsService.downloads(),
+            builder: (context, snap) {
+              final n = snap.data;
+              if (n == null) return const SizedBox.shrink();
+              return Card(
+                color: HC.teal.withValues(alpha: 0.14),
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.download_done,
+                          color: HC.sunrise, size: 22),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text.rich(TextSpan(children: [
+                          TextSpan(
+                              text: '$n',
+                              style: const TextStyle(
+                                  color: HC.sunrise,
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w700)),
+                          TextSpan(
+                              text: n == 1
+                                  ? '  download so far — thanks for fishing with HookCast!'
+                                  : '  downloads so far — thanks for fishing with HookCast!',
+                              style: const TextStyle(
+                                  color: HC.sand, fontSize: 13.5)),
+                        ])),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+
+          if (FeedbackService.enabled)
+            _card(
+              icon: Icons.rate_review_outlined,
+              title: 'Feedback',
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                      'Tell us what you think — what works, what to add, what to fix. '
+                      'Some feedback is featured on the HookCast website.',
+                      style: TextStyle(
+                          color: HC.sand, fontSize: 13.5, height: 1.45)),
+                  const SizedBox(height: 10),
+                  FilledButton.icon(
+                    onPressed: () => showFeedbackDialog(context),
+                    icon: const Icon(Icons.edit_outlined, size: 18),
+                    label: const Text('Send feedback'),
                   ),
                 ],
               ),
@@ -222,7 +293,8 @@ class AboutView extends StatelessWidget {
                     style: FilledButton.styleFrom(
                         backgroundColor: HC.sunrise,
                         foregroundColor: HC.deepOcean),
-                    onPressed: () => _openOrQr(context, _kofi, 'Donate on Ko-fi'),
+                    onPressed: () =>
+                        _openOrQr(context, _kofi, 'Donate on Ko-fi'),
                     icon: const Icon(Icons.coffee, size: 18),
                     label: const Text('Donate on Ko-fi'),
                   ),
@@ -241,12 +313,12 @@ class AboutView extends StatelessWidget {
                   '• Marine & weather data: Open-Meteo (free, no key)\n'
                   '• Species photos: Wikimedia Commons contributors\n'
                   '• Solunar: Schlyter low-precision sun/moon ephemeris',
-                  style:
-                      TextStyle(color: HC.sand, fontSize: 13, height: 1.6),
+                  style: TextStyle(color: HC.sand, fontSize: 13, height: 1.6),
                 ),
                 const SizedBox(height: 10),
                 InkWell(
-                  onTap: () => _openOrQr(context, _github, 'HookCast on GitHub'),
+                  onTap: () =>
+                      _openOrQr(context, _github, 'HookCast on GitHub'),
                   child: const Row(
                     children: [
                       Icon(Icons.code, size: 15, color: HC.teal),
@@ -282,9 +354,7 @@ class AboutView extends StatelessWidget {
   }
 
   Widget _card(
-      {required IconData icon,
-      required String title,
-      required Widget child}) {
+      {required IconData icon, required String title, required Widget child}) {
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -327,7 +397,9 @@ class _Help extends StatelessWidget {
             width: 68,
             child: Text(tab,
                 style: const TextStyle(
-                    color: HC.teal, fontSize: 12.5, fontWeight: FontWeight.w700)),
+                    color: HC.teal,
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w700)),
           ),
           Expanded(
             child: Text(desc,

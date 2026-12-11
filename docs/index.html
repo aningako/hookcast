@@ -19,6 +19,18 @@
     background:radial-gradient(1200px 600px at 70% -10%, #0f3348 0%, var(--ocean) 55%);
     color:var(--sand);line-height:1.55;-webkit-font-smoothing:antialiased;
   }
+  .shots{display:flex;gap:14px;overflow-x:auto;padding:16px 2px 8px;scroll-snap-type:x mandatory}
+  .shots figure{flex:0 0 auto;width:210px;scroll-snap-align:start;text-align:center}
+  .shots img{width:210px;border-radius:22px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35);display:block}
+  .shots figcaption{color:var(--slate);font-size:13px;margin-top:8px}
+  .dl-count{margin-top:14px;color:var(--sand);font-size:15px;display:none}
+  .dl-count b{color:var(--sunrise);font-size:20px}
+  .reviews{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:16px}
+  .review{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .review .stars{color:var(--sunrise);letter-spacing:2px}
+  .review p{margin:8px 0 10px;white-space:pre-wrap}
+  .review .who{color:var(--slate);font-size:13px}
+  .reviews-empty{color:var(--slate);margin-top:10px}
   .wrap{max-width:980px;margin:0 auto;padding:0 20px}
   header{padding:22px 0;display:flex;align-items:center;justify-content:space-between}
   .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.5px}
@@ -69,7 +81,9 @@
     <div class="brand"><span class="hook">🎣</span>Hook<span class="cast">Cast</span></div>
     <nav>
       <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
       <a href="#run">Run it</a>
+      <a href="#feedback">Feedback</a>
       <a href="https://github.com/aningako/hookcast">GitHub</a>
     </nav>
   </header>
@@ -84,7 +98,21 @@
       <a class="btn btn-kofi" href="https://ko-fi.com/aningako">☕ Support on Ko-fi</a>
     </div>
     <div class="platforms">Android · iOS · Windows · macOS · Linux · Web — one Flutter codebase</div>
+    <div class="dl-count" id="dl-count">🎣 Downloaded <b id="dl-n">0</b> times by anglers</div>
   </div>
+
+  <section id="screenshots">
+    <h2>Screenshots</h2>
+    <p class="lead">The Android app — swipe to see more.</p>
+    <div class="shots">
+      <figure><img src="screenshots/today.png" alt="Today — bite window" loading="lazy"><figcaption>Today — bite window</figcaption></figure>
+      <figure><img src="screenshots/hookcast-read.png" alt="AI HookCast read" loading="lazy"><figcaption>AI HookCast read</figcaption></figure>
+      <figure><img src="screenshots/fish.png" alt="What's biting" loading="lazy"><figcaption>What's biting</figcaption></figure>
+      <figure><img src="screenshots/7-day.png" alt="7-day outlook" loading="lazy"><figcaption>7-day outlook</figcaption></figure>
+      <figure><img src="screenshots/knots.png" alt="Knot guide" loading="lazy"><figcaption>Knot guide</figcaption></figure>
+      <figure><img src="screenshots/feedback.png" alt="Send feedback" loading="lazy"><figcaption>Send feedback</figcaption></figure>
+    </div>
+  </section>
 
   <section id="features">
     <h2>What it does</h2>
@@ -120,6 +148,13 @@ flutter pub get
 flutter run                      # or -d chrome / windows / macos / linux</pre>
   </section>
 
+  <section id="feedback">
+    <h2>What anglers say</h2>
+    <p class="lead">Feedback sent from the HookCast app (About → Send feedback).</p>
+    <div class="reviews" id="reviews"></div>
+    <p class="reviews-empty" id="reviews-empty">No feedback yet — be the first! Open HookCast → About → Send feedback.</p>
+  </section>
+
   <section>
     <div class="support">
       <h2>Support HookCast</h2>
@@ -139,5 +174,41 @@ flutter run                      # or -d chrome / windows / macos / linux</pre>
     <div class="disc">Forecasts are guidance, not guarantees — check local conditions and regulations, and fish safely.</div>
   </div>
 </footer>
+<script>
+(function () {
+  fetch('https://hookcast-tides.aningako.workers.dev/stats')
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var n = (d && d.downloads) | 0;
+      if (n < 1) return;
+      document.getElementById('dl-n').textContent = n.toLocaleString();
+      document.getElementById('dl-count').style.display = 'block';
+    })
+    .catch(function () {});
+})();
+</script>
+<script>
+(function () {
+  var box = document.getElementById('reviews'), empty = document.getElementById('reviews-empty');
+  fetch('https://hookcast-tides.aningako.workers.dev/feedback/public')
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var items = (d && d.items) || [];
+      if (!items.length) return;
+      empty.style.display = 'none';
+      items.forEach(function (it) {
+        var card = document.createElement('div'); card.className = 'review';
+        var st = document.createElement('div'); st.className = 'stars';
+        var n = Math.max(0, Math.min(5, it.rating | 0));
+        st.textContent = n ? '\u2605'.repeat(n) + '\u2606'.repeat(5 - n) : '';
+        var p = document.createElement('p'); p.textContent = it.message;
+        var who = document.createElement('div'); who.className = 'who';
+        who.textContent = '\u2014 ' + it.name + ' \u00b7 ' + it.date;
+        card.appendChild(st); card.appendChild(p); card.appendChild(who); box.appendChild(card);
+      });
+    })
+    .catch(function () {});
+})();
+</script>
 </body>
 </html>

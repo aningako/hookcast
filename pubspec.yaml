@@ -1,7 +1,7 @@
 name: hookcast
 description: "HookCast — know when they bite. Surf & shore fishing forecast for the Zambales / Bataan coast."
 publish_to: "none"
-version: 1.0.1+3
+version: 1.0.2+4
 
 environment:
   sdk: ">=3.0.0 <4.0.0"
