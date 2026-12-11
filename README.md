@@ -72,10 +72,15 @@ flutter build web --release      # Web
 ## Roadmap
 
 - [x] Tide heights + tide-movement factor in the bite score (WorldTides)
+- [x] Real species photos (open-licensed) alongside the painted portraits
+- [x] Windows installer and Linux packages (.deb + portable) alongside the Android APK
+- [x] In-app update checker — asks to update now or later when a new release is out
+- [x] Smart-TV friendly: outside links show a QR code to scan with your phone
+- [ ] Feedback box — send feedback from the app; approved comments shown on the website
+- [ ] iOS app (iPhone / iPad)
 - [ ] AI narrative read via the Claude API
 - [ ] Catch log (species, size, photo, conditions-at-catch)
 - [ ] GPS "my location" spot + saved custom spots
-- [x] Real species photos (open-licensed) alongside the painted portraits
 
 ## Credits
 
