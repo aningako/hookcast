@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 
 import '../app_info.dart';
@@ -273,7 +274,8 @@ class _HomeShellState extends State<HomeShell> {
                   TodayView(f),
                   FishView(f),
                   OutlookView(f),
-                  LogView(f, key: ValueKey(f.spot.key)),
+                  // No catch log on the web (no photo storage / backup there).
+                  if (!kIsWeb) LogView(f, key: ValueKey(f.spot.key)),
                   const KnotsView(),
                 ].indexed)
                   // Pause animations on hidden tabs (saves battery).
@@ -288,7 +290,7 @@ class _HomeShellState extends State<HomeShell> {
         indicatorColor: HC.sunrise.withValues(alpha: 0.22),
         selectedIndex: _tab,
         onDestinationSelected: (i) => setState(() => _tab = i),
-        destinations: const [
+        destinations: [
           NavigationDestination(
               icon: Icon(Icons.waves_outlined, color: HC.slate),
               selectedIcon: Icon(Icons.waves, color: HC.sunrise),
@@ -301,10 +303,11 @@ class _HomeShellState extends State<HomeShell> {
               icon: Icon(Icons.calendar_month_outlined, color: HC.slate),
               selectedIcon: Icon(Icons.calendar_month, color: HC.sunrise),
               label: '7-Day'),
-          NavigationDestination(
-              icon: Icon(Icons.menu_book_outlined, color: HC.slate),
-              selectedIcon: Icon(Icons.menu_book, color: HC.sunrise),
-              label: 'Log'),
+          if (!kIsWeb)
+            NavigationDestination(
+                icon: Icon(Icons.menu_book_outlined, color: HC.slate),
+                selectedIcon: Icon(Icons.menu_book, color: HC.sunrise),
+                label: 'Log'),
           NavigationDestination(
               icon: Icon(Icons.anchor_outlined, color: HC.slate),
               selectedIcon: Icon(Icons.anchor, color: HC.sunrise),

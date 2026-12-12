@@ -134,8 +134,9 @@ class AboutView extends StatelessWidget {
                     'What’s biting near your spot — tap a fish for where, how, hook, sinker, lures & bait.'),
                 _Help('7-Day',
                     'A daily bite rating, best window and top fish for the next week.'),
-                _Help('Log',
-                    'Log your catches with a photo — tide, moon and weather are saved automatically. See your stats and personal bests.'),
+                if (!kIsWeb)
+                  _Help('Log',
+                      'Log your catches with a photo — tide, moon and weather are saved automatically. See your stats and personal bests.'),
                 _Help('Knots',
                     'FG, Uni, loop, Palomar & clinch — step by step, with a picture for each step.'),
                 _Help('Spot picker',
