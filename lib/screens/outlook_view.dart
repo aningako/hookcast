@@ -22,10 +22,12 @@ class OutlookView extends StatelessWidget {
             style: const TextStyle(
                 color: HC.sand, fontSize: 18, fontWeight: FontWeight.w700)),
         const SizedBox(height: 4),
-        const Text('Daily bite rating, best window and top fish. Tap a day for detail.',
+        const Text(
+            'Daily bite rating, best window and top fish. Tap a day for detail.',
             style: TextStyle(color: HC.slate, fontSize: 13)),
         const SizedBox(height: 12),
-        for (var i = 0; i < f.outlook.length; i++) _dayCard(f.outlook[i], i == 0),
+        for (var i = 0; i < f.outlook.length; i++)
+          _dayCard(f.outlook[i], i == 0),
       ],
     );
   }
@@ -57,8 +59,8 @@ class OutlookView extends StatelessWidget {
                         const Icon(Icons.schedule, color: HC.teal, size: 14),
                         const SizedBox(width: 5),
                         Text('Best ${tf.format(d.bestTime)}',
-                            style: const TextStyle(
-                                color: HC.sand, fontSize: 13)),
+                            style:
+                                const TextStyle(color: HC.sand, fontSize: 13)),
                       ],
                     ),
                     const SizedBox(height: 4),
@@ -97,11 +99,14 @@ class OutlookView extends StatelessWidget {
             const SizedBox(height: 10),
             const Text('Top fish this day',
                 style: TextStyle(
-                    color: HC.slate, fontSize: 12, fontWeight: FontWeight.w600)),
+                    color: HC.slate,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600)),
             const SizedBox(height: 8),
             for (final r in d.species.take(4)) _fishRow(r),
             const SizedBox(height: 6),
-            Text('Peak "${d.quality}" · sunrise ${_fmt(d.sol.sunrise)} · sunset ${_fmt(d.sol.sunset)}',
+            Text(
+                'Peak "${d.quality}" · sunrise ${_fmt(d.sol.sunrise)} · sunset ${_fmt(d.sol.sunset)}',
                 style: const TextStyle(color: HC.slate, fontSize: 12)),
           ],
         ),
@@ -188,6 +193,5 @@ class OutlookView extends StatelessWidget {
     return '🌕';
   }
 
-  String _fmt(DateTime? t) =>
-      t == null ? '—' : DateFormat('h:mm a').format(t);
+  String _fmt(DateTime? t) => t == null ? '—' : DateFormat('h:mm a').format(t);
 }

@@ -21,8 +21,7 @@ class TidesService {
 
   /// The proxy endpoint for this platform (same-origin on web, absolute URL on
   /// native), or '' if none configured.
-  static String get _proxy =>
-      (kIsWeb ? webTideProxy : tideProxyUrl).trim();
+  static String get _proxy => (kIsWeb ? webTideProxy : tideProxyUrl).trim();
 
   /// Whether tides can be fetched: via the proxy, or (native only) a direct key.
   static bool get enabled =>

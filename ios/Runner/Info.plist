@@ -66,5 +66,7 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>HookCast uses your location to show the fishing forecast where you are and to save your own spots. Your location stays on your device.</string>
 </dict>
 </plist>

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../models/spot.dart';
 import '../models/forecast.dart';
 import '../services/species_score.dart';
 import '../theme.dart';
@@ -19,11 +20,15 @@ class FishView extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
       children: [
-        Text("What's biting near ${f.spot.name}",
+        Text(
+            f.spot.kind == SpotKind.gps
+                ? "What's biting near you"
+                : "What's biting near ${f.spot.name}",
             style: const TextStyle(
                 color: HC.sand, fontSize: 18, fontWeight: FontWeight.w700)),
         const SizedBox(height: 4),
-        const Text('Ranked for today’s conditions. Tap a fish for tackle & bait.',
+        const Text(
+            'Ranked for today’s conditions. Tap a fish for tackle & bait.',
             style: TextStyle(color: HC.slate, fontSize: 13)),
         const SizedBox(height: 12),
         for (final r in ranked) _speciesTile(r),
@@ -172,8 +177,8 @@ class FishView extends StatelessWidget {
                       color: color.withValues(alpha: 0.14),
                       borderRadius: BorderRadius.circular(7),
                     ),
-                    child: Text(it,
-                        style: TextStyle(color: color, fontSize: 12)),
+                    child:
+                        Text(it, style: TextStyle(color: color, fontSize: 12)),
                   ),
               ],
             ),
@@ -209,9 +214,12 @@ class FishView extends StatelessWidget {
             for (final t in f.spot.tips) _tip(t),
             // …then the general ones that apply up and down this coast.
             if (_isAmihan)
-              _tip('It’s amihan season (Dec–Feb): NE wind, cooler, clearer water — prime for talakitok and tangigue off the points.'),
-            _tip('Fish the moving tide — the hour each side of high and low usually beats dead slack water.'),
-            _tip('Match the solunar window on the Today tab with dawn or dusk for the strongest bite.'),
+              _tip(
+                  'It’s amihan season (Dec–Feb): NE wind, cooler, clearer water — prime for talakitok and tangigue off the points.'),
+            _tip(
+                'Fish the moving tide — the hour each side of high and low usually beats dead slack water.'),
+            _tip(
+                'Match the solunar window on the Today tab with dawn or dusk for the strongest bite.'),
           ],
         ),
       ),
@@ -227,8 +235,8 @@ class FishView extends StatelessWidget {
           const Text('•  ', style: TextStyle(color: HC.sunrise, fontSize: 14)),
           Expanded(
             child: Text(t,
-                style: const TextStyle(
-                    color: HC.sand, fontSize: 13, height: 1.4)),
+                style:
+                    const TextStyle(color: HC.sand, fontSize: 13, height: 1.4)),
           ),
         ],
       ),

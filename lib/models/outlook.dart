@@ -21,6 +21,5 @@ class DayOutlook {
 
   String get quality => BiteScore.quality(rating);
 
-  DateTime get bestTime =>
-      day.add(Duration(hours: bite.bestHour, minutes: 30));
+  DateTime get bestTime => day.add(Duration(hours: bite.bestHour, minutes: 30));
 }

@@ -138,8 +138,7 @@ class _KnotPainter extends CustomPainter {
   void _label(Canvas canvas, Size size, String s) {
     final tp = TextPainter(
       text: TextSpan(
-          text: s,
-          style: const TextStyle(color: HC.slate, fontSize: 10.5)),
+          text: s, style: const TextStyle(color: HC.slate, fontSize: 10.5)),
       textDirection: TextDirection.ltr,
     )..layout();
     tp.paint(canvas, const Offset(12, 8));
@@ -197,13 +196,15 @@ class _KnotPainter extends CustomPainter {
     final loopH = 20.0 - _cinch * 10;
     final loop = Path()
       ..moveTo(loopRight, midY)
-      ..cubicTo(loopRight, midY + loopH, loopLeft, midY + loopH, loopLeft, midY);
+      ..cubicTo(
+          loopRight, midY + loopH, loopLeft, midY + loopH, loopLeft, midY);
     canvas.drawPath(loop, _line);
     // Tag coils (orange) wrapping through the loop.
     final shown = (wraps * _build).ceil().clamp(0, wraps);
     final span = (loopRight - loopLeft);
     for (var i = 0; i < shown; i++) {
-      final cx = loopLeft + 6 + (span - 12) * (wraps == 1 ? .5 : i / (wraps - 1));
+      final cx =
+          loopLeft + 6 + (span - 12) * (wraps == 1 ? .5 : i / (wraps - 1));
       canvas.drawOval(
           Rect.fromCenter(
               center: Offset(cx, midY + loopH * 0.5),
@@ -278,7 +279,8 @@ class _KnotPainter extends CustomPainter {
     for (var i = 0; i < shown; i++) {
       final cx = startX + i * spread;
       canvas.drawOval(
-          Rect.fromCenter(center: Offset(cx, midY), width: spread + 3, height: 20),
+          Rect.fromCenter(
+              center: Offset(cx, midY), width: spread + 3, height: 20),
           _tag);
     }
     // Tag tuck-through near the eye once built.
@@ -292,8 +294,7 @@ class _KnotPainter extends CustomPainter {
 
   void _drawPartial(Canvas canvas, Path p, double frac, Paint paint) {
     for (final m in p.computeMetrics()) {
-      canvas.drawPath(
-          m.extractPath(0, m.length * frac.clamp(0.0, 1.0)), paint);
+      canvas.drawPath(m.extractPath(0, m.length * frac.clamp(0.0, 1.0)), paint);
     }
   }
 

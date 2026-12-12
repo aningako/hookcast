@@ -37,8 +37,7 @@ class FishAvatar extends StatelessWidget {
               height: size,
               // Painted fish while loading and if the photo can't be fetched
               // (offline / desktop without network) — graceful either way.
-              loadingBuilder: (c, child, p) =>
-                  p == null ? child : painted,
+              loadingBuilder: (c, child, p) => p == null ? child : painted,
               errorBuilder: (c, e, s) => painted,
             ),
     );
@@ -96,8 +95,8 @@ class _FishPainter extends CustomPainter {
     canvas.drawPath(fin, body..color = color.withValues(alpha: 0.75));
 
     // Eye.
-    canvas.drawCircle(
-        Offset(cx + bw * 0.62, cy - bh * 0.12), w * 0.028, Paint()..color = HC.deepOcean);
+    canvas.drawCircle(Offset(cx + bw * 0.62, cy - bh * 0.12), w * 0.028,
+        Paint()..color = HC.deepOcean);
   }
 
   @override

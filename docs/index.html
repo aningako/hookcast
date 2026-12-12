@@ -19,6 +19,12 @@
     background:radial-gradient(1200px 600px at 70% -10%, #0f3348 0%, var(--ocean) 55%);
     color:var(--sand);line-height:1.55;-webkit-font-smoothing:antialiased;
   }
+  .dl{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:10px}
+  .dl-btns{display:flex;flex-direction:column;gap:10px;min-width:250px}
+  .dl-btns .btn{text-align:center}
+  .dl-qr{text-align:center;color:var(--slate);font-size:13px}
+  .dl-qr img{width:150px;height:150px;border-radius:12px;display:block;margin:0 auto 8px}
+  .dl-note{color:var(--slate);font-size:13px;text-align:center;margin-top:12px}
   .shots{display:flex;gap:14px;overflow-x:auto;padding:16px 2px 8px;scroll-snap-type:x mandatory}
   .shots figure{flex:0 0 auto;width:210px;scroll-snap-align:start;text-align:center}
   .shots img{width:210px;border-radius:22px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35);display:block}
@@ -80,6 +86,7 @@
   <header>
     <div class="brand"><span class="hook">🎣</span>Hook<span class="cast">Cast</span></div>
     <nav>
+      <a href="#download">Download</a>
       <a href="#features">Features</a>
       <a href="#screenshots">Screenshots</a>
       <a href="#run">Run it</a>
@@ -93,7 +100,8 @@
     <p class="tag">Surf &amp; shore fishing forecast for the Subic Bay Freeport and the Zambales–Bataan coast.</p>
     <p class="sub">HookCast fuses solunar feeding times, live tides, swell, wind and barometric pressure into an hourly bite window — then ranks the fish most likely to be on at your spot, with the rig, bait and knots to use.</p>
     <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/aningako/hookcast">⭐ View on GitHub</a>
+      <a class="btn btn-primary" href="#download">⬇ Download free</a>
+      <a class="btn btn-ghost" href="https://github.com/aningako/hookcast">⭐ GitHub</a>
       <a class="btn btn-ghost" href="#run">Run it</a>
       <a class="btn btn-kofi" href="https://ko-fi.com/aningako">☕ Support on Ko-fi</a>
     </div>
@@ -101,12 +109,28 @@
     <div class="dl-count" id="dl-count">🎣 Downloaded <b id="dl-n">0</b> times by anglers</div>
   </div>
 
+  <section id="download">
+    <h2>Download HookCast</h2>
+    <p class="lead">Free. No account needed.</p>
+    <div class="dl">
+      <div class="dl-btns">
+        <a class="btn btn-primary" href="https://github.com/aningako/hookcast/releases/latest/download/hookcast-android.apk">📱 Android (APK)</a>
+        <a class="btn btn-ghost" href="https://github.com/aningako/hookcast/releases/latest/download/HookCast-windows-setup.exe">💻 Windows installer</a>
+        <a class="btn btn-ghost" href="https://github.com/aningako/hookcast/releases/latest/download/hookcast-linux-amd64.deb">🐧 Linux (.deb)</a>
+      </div>
+      <div class="dl-qr"><img src="qr-android.png" alt="QR code to download the Android app">On a computer? Scan with your phone<br>to get the Android app.</div>
+    </div>
+    <p class="dl-note">First time installing an APK? Allow “Install unknown apps” for your browser when asked. iPhone version coming soon ·
+      <a href="https://github.com/aningako/hookcast/releases/latest" style="color:var(--teal)">all downloads &amp; release notes</a></p>
+  </section>
+
   <section id="screenshots">
     <h2>Screenshots</h2>
     <p class="lead">The Android app — swipe to see more.</p>
     <div class="shots">
       <figure><img src="screenshots/today.png" alt="Today — bite window" loading="lazy"><figcaption>Today — bite window</figcaption></figure>
       <figure><img src="screenshots/hookcast-read.png" alt="AI HookCast read" loading="lazy"><figcaption>AI HookCast read</figcaption></figure>
+      <figure><img src="screenshots/spots.png" alt="My location &amp; your spots" loading="lazy"><figcaption>My location &amp; your spots</figcaption></figure>
       <figure><img src="screenshots/fish.png" alt="What's biting" loading="lazy"><figcaption>What's biting</figcaption></figure>
       <figure><img src="screenshots/7-day.png" alt="7-day outlook" loading="lazy"><figcaption>7-day outlook</figcaption></figure>
       <figure><img src="screenshots/knots.png" alt="Knot guide" loading="lazy"><figcaption>Knot guide</figcaption></figure>

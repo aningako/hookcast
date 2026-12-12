@@ -17,7 +17,8 @@ class KnotsView extends StatelessWidget {
             style: TextStyle(
                 color: HC.sand, fontSize: 18, fontWeight: FontWeight.w700)),
         const SizedBox(height: 4),
-        const Text('The knots worth knowing for shore and lure fishing. Tap to tie.',
+        const Text(
+            'The knots worth knowing for shore and lure fishing. Tap to tie.',
             style: TextStyle(color: HC.slate, fontSize: 13)),
         const SizedBox(height: 12),
         for (final k in fishingKnots) _knotTile(k),
@@ -45,8 +46,7 @@ class KnotsView extends StatelessWidget {
                       fontSize: 15,
                       fontWeight: FontWeight.w700)),
               const SizedBox(height: 2),
-              Text(k.use,
-                  style: const TextStyle(color: HC.teal, fontSize: 12)),
+              Text(k.use, style: const TextStyle(color: HC.teal, fontSize: 12)),
             ],
           ),
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),

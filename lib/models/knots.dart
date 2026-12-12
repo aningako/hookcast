@@ -18,9 +18,11 @@ class Knot {
 const List<Knot> fishingKnots = <Knot>[
   Knot(
     'FG Knot',
-    kind: 'fg', wraps: 7,
+    kind: 'fg',
+    wraps: 7,
     use: 'Braid main line → mono/fluoro leader',
-    best: 'The go-to for casting lures — slim enough to run through the guides.',
+    best:
+        'The go-to for casting lures — slim enough to run through the guides.',
     steps: [
       'Hold the braid tight (loop it round your hand or a rod butt) under tension.',
       'Lay the leader over the braid and make 20+ alternating wraps of braid around the leader (over, under, over…).',
@@ -31,7 +33,8 @@ const List<Knot> fishingKnots = <Knot>[
   ),
   Knot(
     'Uni Knot',
-    kind: 'uni', wraps: 6,
+    kind: 'uni',
+    wraps: 6,
     use: 'Line → hook, swivel or snap (and line→line as a Double Uni)',
     best: 'The all-rounder — easy to tie, holds well in mono and braid.',
     steps: [
@@ -44,7 +47,8 @@ const List<Knot> fishingKnots = <Knot>[
   ),
   Knot(
     'Non-Slip Loop Knot',
-    kind: 'loop', wraps: 4,
+    kind: 'loop',
+    wraps: 4,
     use: 'Line → minnow / stickbait / snap — a loop that lets the lure swing',
     best: 'For minnows and hard lures: the open loop gives a livelier action.',
     steps: [
@@ -57,9 +61,11 @@ const List<Knot> fishingKnots = <Knot>[
   ),
   Knot(
     'Palomar Knot',
-    kind: 'palomar', wraps: 3,
+    kind: 'palomar',
+    wraps: 3,
     use: 'Line → hook, snap or swivel — very strong, quick',
-    best: 'Best strength in braid; ideal for tying on snaps and jig heads fast.',
+    best:
+        'Best strength in braid; ideal for tying on snaps and jig heads fast.',
     steps: [
       'Double about 15 cm of line and pass the loop through the eye (or snap).',
       'Tie a loose overhand knot with the doubled line — the hook/snap hangs in the loop.',
@@ -70,7 +76,8 @@ const List<Knot> fishingKnots = <Knot>[
   ),
   Knot(
     'Improved Clinch',
-    kind: 'clinch', wraps: 6,
+    kind: 'clinch',
+    wraps: 6,
     use: 'Line → hook or snap swivel',
     best: 'A classic, reliable bait-fishing knot in mono up to ~10 kg.',
     steps: [

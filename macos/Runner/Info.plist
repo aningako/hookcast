@@ -28,5 +28,9 @@
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>HookCast uses your location to show the fishing forecast where you are and to save your own spots. Your location stays on your device.</string>
+	<key>NSLocationUsageDescription</key>
+	<string>HookCast uses your location to show the fishing forecast where you are and to save your own spots. Your location stays on your device.</string>
 </dict>
 </plist>

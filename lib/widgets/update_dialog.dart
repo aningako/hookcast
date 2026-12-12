@@ -22,7 +22,8 @@ Future<void> showUpdateDialog(BuildContext context, UpdateInfo info) {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('HookCast v${info.version} is out. You have v$appVersion.'),
+                Text(
+                    'HookCast v${info.version} is out. You have v$appVersion.'),
                 const SizedBox(height: 8),
                 const Text('Do you want to update now?'),
                 if (notes.isNotEmpty) ...[
@@ -32,7 +33,8 @@ Future<void> showUpdateDialog(BuildContext context, UpdateInfo info) {
                           fontWeight: FontWeight.w600, color: cs.primary)),
                   const SizedBox(height: 4),
                   Text(notes,
-                      style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant)),
+                      style:
+                          TextStyle(fontSize: 13, color: cs.onSurfaceVariant)),
                 ],
               ],
             ),

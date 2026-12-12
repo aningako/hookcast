@@ -126,12 +126,15 @@ class SolunarService {
   static DateTime? _cross(
       List<DateTime> t, List<double> a, double thr, bool rising) {
     for (var i = 1; i < a.length; i++) {
-      final crossed =
-          rising ? (a[i - 1] < thr && a[i] >= thr) : (a[i - 1] >= thr && a[i] < thr);
+      final crossed = rising
+          ? (a[i - 1] < thr && a[i] >= thr)
+          : (a[i - 1] >= thr && a[i] < thr);
       if (crossed) {
         final f = (thr - a[i - 1]) / (a[i] - a[i - 1]);
         final ms = t[i - 1].millisecondsSinceEpoch +
-            (f * (t[i].millisecondsSinceEpoch - t[i - 1].millisecondsSinceEpoch))
+            (f *
+                    (t[i].millisecondsSinceEpoch -
+                        t[i - 1].millisecondsSinceEpoch))
                 .round();
         return DateTime.fromMillisecondsSinceEpoch(ms);
       }
@@ -144,11 +147,11 @@ class SolunarService {
     final ut = u.hour + u.minute / 60.0 + u.second / 3600.0;
     final y = u.year, mo = u.month, da = u.day;
     return (367 * y -
-            (7 * (y + ((mo + 9) ~/ 12))) ~/ 4 +
-            (275 * mo) ~/ 9 +
-            da -
-            730530)
-        .toDouble() +
+                (7 * (y + ((mo + 9) ~/ 12))) ~/ 4 +
+                (275 * mo) ~/ 9 +
+                da -
+                730530)
+            .toDouble() +
         ut / 24.0;
   }
 

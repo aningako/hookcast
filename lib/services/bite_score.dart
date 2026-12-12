@@ -104,7 +104,8 @@ class BiteScore {
       }
     }
     if (driver != null) {
-      buf.write('${driver.label} (${driver.kind.toLowerCase()} period) lines up then. ');
+      buf.write(
+          '${driver.label} (${driver.kind.toLowerCase()} period) lines up then. ');
     }
 
     if (sol.sunrise != null && sol.sunset != null) {

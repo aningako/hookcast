@@ -63,10 +63,8 @@ class UpdateService {
 
 /// Compares dotted versions ("1.0.10" > "1.0.9"). Negative, zero or positive.
 int compareVersions(String a, String b) {
-  List<int> parts(String v) => v
-      .split(RegExp(r'[.+-]'))
-      .map((p) => int.tryParse(p) ?? 0)
-      .toList();
+  List<int> parts(String v) =>
+      v.split(RegExp(r'[.+-]')).map((p) => int.tryParse(p) ?? 0).toList();
   final x = parts(a), y = parts(b);
   for (var i = 0; i < 3; i++) {
     final d = (i < x.length ? x[i] : 0) - (i < y.length ? y[i] : 0);

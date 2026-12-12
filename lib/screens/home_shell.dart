@@ -4,13 +4,17 @@ import '../app_info.dart';
 import '../models/conditions.dart';
 import '../models/forecast.dart';
 import '../models/spot.dart';
+import '../models/spot_type.dart';
 import '../models/tides.dart';
 import '../services/bite_score.dart';
 import '../services/open_meteo_service.dart';
 import '../services/outlook_service.dart';
+import '../services/location_service.dart';
 import '../services/solunar_service.dart';
+import '../services/spot_store.dart';
 import '../services/tides_service.dart';
 import '../services/update_service.dart';
+import '../widgets/spot_picker.dart';
 import '../widgets/update_dialog.dart';
 import '../theme.dart';
 import 'about_view.dart';
@@ -29,13 +33,15 @@ class _HomeShellState extends State<HomeShell> {
   final _api = OpenMeteoService();
   final _tideApi = TidesService();
   Spot _spot = seedSpots.first;
+  List<Spot> _saved = [];
+  bool _locating = false;
   int _tab = 0;
   late Future<Forecast> _future;
 
   @override
   void initState() {
     super.initState();
-    _future = _load();
+    _future = _restore();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (isMobilePlatform) await _showWelcome();
       await _checkForUpdate();
@@ -90,6 +96,98 @@ class _HomeShellState extends State<HomeShell> {
         );
       },
     );
+  }
+
+  /// Loads saved spots and reopens the last-used spot (GPS is read again).
+  Future<Forecast> _restore() async {
+    _saved = await SpotStore.load();
+    final last = await SpotStore.last();
+    if (last == 'gps:My location') {
+      final r = await LocationService.current();
+      if (r.ok) _spot = gpsSpot(r.lat!, r.lon!);
+    } else if (last != null) {
+      for (final sp in [..._saved, ...seedSpots]) {
+        if (sp.key == last) _spot = sp;
+      }
+    }
+    if (mounted) setState(() {});
+    return _load();
+  }
+
+  void _select(Spot s) {
+    setState(() {
+      _spot = s;
+      _future = _load();
+    });
+    SpotStore.setLast(s);
+  }
+
+  void _toast(String msg) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(msg)));
+  }
+
+  Future<LocationResult?> _locate() async {
+    setState(() => _locating = true);
+    final r = await LocationService.current();
+    if (!mounted) return null;
+    setState(() => _locating = false);
+    if (!r.ok) {
+      _toast(r.error!);
+      return null;
+    }
+    return r;
+  }
+
+  Future<void> _openSpotPicker() async {
+    final c = await showSpotPicker(context, _spot, _saved);
+    if (c == null || !mounted) return;
+    switch (c) {
+      case PickSpot(:final spot):
+        _select(spot);
+      case UseMyLocation():
+        final r = await _locate();
+        if (r == null) return;
+        _select(gpsSpot(r.lat!, r.lon!));
+        if (!inCoverage(r.lat!, r.lon!)) {
+          _toast(
+              'Outside the Subic–Zambales–Bataan coast: tides and the AI read are not available here.');
+        }
+      case SaveMyLocation():
+        final r = await _locate();
+        if (r == null || !mounted) return;
+        final got = await showSaveSpotDialog(context, r.lat!, r.lon!);
+        if (got == null) return;
+        final spot = SpotStore.make(got.$1, got.$2, r.lat!, r.lon!);
+        _saved = await SpotStore.add(spot);
+        _select(spot);
+        _toast('Saved "${spot.name}" — find it under Your spots.');
+      case DeleteSpot(:final spot):
+        final ok = await showDialog<bool>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            title: const Text('Delete spot?'),
+            content: Text('Remove "${spot.name}" from your spots?'),
+            actions: [
+              TextButton(
+                  onPressed: () => Navigator.of(ctx).pop(false),
+                  child: const Text('Cancel')),
+              FilledButton(
+                  onPressed: () => Navigator.of(ctx).pop(true),
+                  child: const Text('Delete')),
+            ],
+          ),
+        );
+        if (ok != true) return;
+        _saved = await SpotStore.remove(spot);
+        if (_spot == spot) {
+          _select(seedSpots.first);
+        } else {
+          setState(() {});
+        }
+    }
   }
 
   Future<Forecast> _load() async {
@@ -207,30 +305,31 @@ class _HomeShellState extends State<HomeShell> {
   }
 
   Widget _spotMenu() {
-    return PopupMenuButton<Spot>(
-      color: HC.panel,
-      onSelected: (s) => setState(() {
-        _spot = s;
-        _future = _load();
-      }),
-      itemBuilder: (_) => [
-        for (final s in seedSpots)
-          PopupMenuItem(
-            value: s,
-            child: Text('${s.name} · ${s.area}',
-                style: TextStyle(
-                    color: s == _spot ? HC.sunrise : HC.sand, fontSize: 13)),
-          ),
-      ],
+    return InkWell(
+      borderRadius: BorderRadius.circular(8),
+      onTap: _locating ? null : _openSpotPicker,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         child: Row(
           children: [
-            const Icon(Icons.place, color: HC.teal, size: 18),
+            _locating
+                ? const SizedBox(
+                    width: 16,
+                    height: 16,
+                    child: CircularProgressIndicator(
+                        strokeWidth: 2, color: HC.teal))
+                : Icon(
+                    _spot.kind == SpotKind.gps
+                        ? Icons.my_location
+                        : _spot.kind == SpotKind.saved
+                            ? Icons.star_rounded
+                            : Icons.place,
+                    color: HC.teal,
+                    size: 18),
             const SizedBox(width: 4),
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 110),
-              child: Text(_spot.name,
+              child: Text(_locating ? 'Locating…' : _spot.name,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(color: HC.sand, fontSize: 13)),
             ),

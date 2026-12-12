@@ -8,6 +8,22 @@ Built with Flutter — one codebase, runs on **Android, iOS, Windows, macOS, Lin
 
 ---
 
+## Download
+
+<p align="center">
+  <a href="https://github.com/aningako/hookcast/releases/latest/download/hookcast-android.apk"><img src="https://img.shields.io/badge/Download-Android%20APK-FF7A4D?style=for-the-badge&logo=android&logoColor=white" alt="Download for Android" height="44"></a>
+  <a href="https://github.com/aningako/hookcast/releases/latest/download/HookCast-windows-setup.exe"><img src="https://img.shields.io/badge/Download-Windows-12A3B5?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows" height="44"></a>
+  <a href="https://github.com/aningako/hookcast/releases/latest/download/hookcast-linux-amd64.deb"><img src="https://img.shields.io/badge/Download-Linux%20.deb-0E4252?style=for-the-badge&logo=linux&logoColor=white" alt="Download for Linux" height="44"></a>
+</p>
+
+<p align="center">
+  <img src="docs/qr-android.png" width="160" alt="Scan to download the Android app"><br>
+  <sub>On a computer? <b>Scan with your phone</b> to download the Android app.<br>
+  First time installing an APK? Allow <i>Install unknown apps</i> for your browser when asked. iPhone version coming soon.</sub>
+</p>
+
+<p align="center"><a href="https://github.com/aningako/hookcast/releases/latest">All downloads &amp; release notes →</a></p>
+
 ## Screenshots
 
 <p align="center">
@@ -19,6 +35,9 @@ Built with Flutter — one codebase, runs on **Android, iOS, Windows, macOS, Lin
   <img src="docs/screenshots/7-day.png" width="180" alt="7-day outlook">
   <img src="docs/screenshots/knots.png" width="180" alt="Knot guide">
   <img src="docs/screenshots/feedback.png" width="180" alt="Send feedback">
+</p>
+<p align="center">
+  <img src="docs/screenshots/spots.png" width="180" alt="My location and saved spots">
 </p>
 
 ## Features (v0.1 MVP)
@@ -93,7 +112,7 @@ flutter build web --release      # Web
 - [ ] iOS app (iPhone / iPad)
 - [x] AI "HookCast read" (Gemini) written from the day's live data
 - [ ] Catch log (species, size, photo, conditions-at-catch)
-- [ ] GPS "my location" spot + saved custom spots
+- [x] GPS "my location" spot + saved custom spots (kept on your device)
 
 ## Credits
 

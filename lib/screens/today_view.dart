@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../models/conditions.dart';
 import '../models/forecast.dart';
 import '../services/bite_score.dart';
+import '../models/spot_type.dart';
 import '../services/ai_read_service.dart';
 import '../theme.dart';
 
@@ -44,9 +45,7 @@ class TodayView extends StatelessWidget {
           children: [
             Text(DateFormat('EEEE').format(now),
                 style: const TextStyle(
-                    color: HC.sand,
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700)),
+                    color: HC.sand, fontSize: 20, fontWeight: FontWeight.w700)),
             Text(DateFormat('MMMM d, y').format(now),
                 style: const TextStyle(color: HC.slate, fontSize: 13)),
           ],
@@ -56,9 +55,7 @@ class TodayView extends StatelessWidget {
           children: [
             Text(DateFormat('h:mm a').format(now),
                 style: const TextStyle(
-                    color: HC.teal,
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700)),
+                    color: HC.teal, fontSize: 20, fontWeight: FontWeight.w700)),
             Text('updated ${DateFormat('h:mm a').format(f.loadedAt)}',
                 style: const TextStyle(color: HC.slate, fontSize: 11)),
           ],
@@ -340,9 +337,11 @@ class TodayView extends StatelessWidget {
                             ? 'Writing the AI read…'
                             : ai != null
                                 ? 'AI read (Gemini) from today\'s live data — always check conditions yourself.'
-                                : f.tides != null
-                                    ? 'Rule-based read with live tides.'
-                                    : 'Rule-based read.',
+                                : !inCoverage(f.spot.lat, f.spot.lon)
+                                    ? 'Rule-based read. Tides and the AI read cover the Subic–Zambales–Bataan coast only.'
+                                    : f.tides != null
+                                        ? 'Rule-based read with live tides.'
+                                        : 'Rule-based read.',
                         style: const TextStyle(
                             color: HC.slate,
                             fontSize: 11,
