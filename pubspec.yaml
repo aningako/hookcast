@@ -1,7 +1,7 @@
 name: hookcast
 description: "HookCast — know when they bite. Surf & shore fishing forecast for the Zambales / Bataan coast."
 publish_to: "none"
-version: 1.0.3+5
+version: 1.0.4+6
 
 environment:
   sdk: ">=3.0.0 <4.0.0"
@@ -22,4 +22,6 @@ dev_dependencies:
   flutter_lints: ^3.0.0
 
 flutter:
+  assets:
+    - assets/fish/
   uses-material-design: true

@@ -51,7 +51,8 @@ class UpdateService {
       final file = switch (defaultTargetPlatform) {
         TargetPlatform.android => pick((n) => n.endsWith('.apk')),
         TargetPlatform.windows => pick((n) => n.endsWith('-setup.exe')),
-        TargetPlatform.linux => pick((n) => n.endsWith('.tar.gz')),
+        TargetPlatform.linux =>
+          pick((n) => n.endsWith('.deb')) ?? pick((n) => n.endsWith('.tar.gz')),
         _ => null,
       };
       return UpdateInfo(tag, '${j['body'] ?? ''}', file ?? '${j['html_url']}');

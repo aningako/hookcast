@@ -7,7 +7,7 @@ import '../theme.dart';
 class FishAvatar extends StatelessWidget {
   final String seed; // species name → stable color + shape variation
   final double size;
-  final String imageUrl; // optional open-licensed photo; falls back to paint
+  final String imageUrl; // bundled asset path or URL; falls back to paint
   const FishAvatar(this.seed, {this.size = 44, this.imageUrl = '', super.key});
 
   @override
@@ -30,16 +30,23 @@ class FishAvatar extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: imageUrl.isEmpty
           ? painted
-          : Image.network(
-              imageUrl,
-              fit: BoxFit.cover,
-              width: size,
-              height: size,
-              // Painted fish while loading and if the photo can't be fetched
-              // (offline / desktop without network) — graceful either way.
-              loadingBuilder: (c, child, p) => p == null ? child : painted,
-              errorBuilder: (c, e, s) => painted,
-            ),
+          : imageUrl.startsWith('assets/')
+              // Bundled photo: instant, works offline, no rate limits.
+              ? Image.asset(imageUrl,
+                  fit: BoxFit.cover,
+                  width: size,
+                  height: size,
+                  errorBuilder: (c, e, s) => painted)
+              : Image.network(
+                  imageUrl,
+                  fit: BoxFit.cover,
+                  width: size,
+                  height: size,
+                  // Painted fish while loading and if the photo can't be fetched
+                  // (offline / desktop without network) — graceful either way.
+                  loadingBuilder: (c, child, p) => p == null ? child : painted,
+                  errorBuilder: (c, e, s) => painted,
+                ),
     );
   }
 

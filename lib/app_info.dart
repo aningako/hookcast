@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 /// App version shown in the welcome dialog + About screen. Keep in step with
 /// the `version:` line in pubspec.yaml.
-const String appVersion = '1.0.3';
+const String appVersion = '1.0.4';
 
 /// Credit shown around the app.
 const String appAuthor = 'aning';
