@@ -4,6 +4,8 @@
 
 HookCast fuses tide, swell, weather and **solunar feeding times** into a simple hourly *bite window*, so you know the best hours to fish before you head out.
 
+🚫 **100% ad-free** — no annoying ads, no pop-ups, no tracking. Free, no account needed.
+
 Built with Flutter — one codebase, runs on **Android, iOS, Windows, macOS, Linux and the web**.
 
 ---
