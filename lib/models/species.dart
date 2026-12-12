@@ -61,8 +61,7 @@ const List<Species> zambalesSpecies = <Species>[
     bestWindow: 'Dawn & dusk on a moving tide',
     hook: '3/0–5/0 (strong)',
     sinker: '20–40 g (none when casting lures)',
-    imageUrl:
-        'assets/fish/caranx-ignobilis.jpg',
+    imageUrl: 'assets/fish/caranx-ignobilis.jpg',
     wikiUrl: 'https://en.wikipedia.org/wiki/Giant_trevally',
     habitats: {
       'surf': 0.9,
@@ -89,8 +88,7 @@ const List<Species> zambalesSpecies = <Species>[
     bestWindow: 'Tide change, night & low light',
     hook: '2/0–4/0 (worm/live)',
     sinker: '7–20 g (light, estuary)',
-    imageUrl:
-        'assets/fish/lates-calcarifer-2014-09-19a.jpg',
+    imageUrl: 'assets/fish/lates-calcarifer-2014-09-19a.jpg',
     wikiUrl: 'https://en.wikipedia.org/wiki/Barramundi',
     habitats: {
       'estuary': 1.0,
@@ -118,8 +116,7 @@ const List<Species> zambalesSpecies = <Species>[
     bestWindow: 'Slack-to-moving tide, night',
     hook: '2/0–4/0 (short shank)',
     sinker: '20–40 g (hold near rocks)',
-    imageUrl:
-        'assets/fish/baltimore-aquarium-mycteroperca-microlepis-05.jpg',
+    imageUrl: 'assets/fish/baltimore-aquarium-mycteroperca-microlepis-05.jpg',
     wikiUrl: 'https://en.wikipedia.org/wiki/Grouper',
     habitats: {
       'structure': 0.9,
@@ -145,8 +142,7 @@ const List<Species> zambalesSpecies = <Species>[
     bestWindow: 'Night on a moving tide',
     hook: '2/0–4/0',
     sinker: '30–60 g (reach the bottom)',
-    imageUrl:
-        'assets/fish/lutjanus-argentimaculatus-taiwan.jpg',
+    imageUrl: 'assets/fish/lutjanus-argentimaculatus-taiwan.jpg',
     wikiUrl: 'https://en.wikipedia.org/wiki/Mangrove_red_snapper',
     habitats: {
       'reef': 0.7,
@@ -173,8 +169,7 @@ const List<Species> zambalesSpecies = <Species>[
     bestWindow: 'Early morning in clearer water',
     hook: '2/0–4/0 + wire trace',
     sinker: 'none–20 g (free-line or light)',
-    imageUrl:
-        'assets/fish/sccom-u0.jpg',
+    imageUrl: 'assets/fish/sccom-u0.jpg',
     wikiUrl: 'https://en.wikipedia.org/wiki/Narrow-barred_Spanish_mackerel',
     habitats: {
       'surf': 0.7,
@@ -201,8 +196,7 @@ const List<Species> zambalesSpecies = <Species>[
     bestWindow: 'Daytime, calmer water',
     hook: '#8–#12 (small)',
     sinker: '5–15 g (light)',
-    imageUrl:
-        'assets/fish/2-siganus-rivulatus-creta2011-7597c.jpg',
+    imageUrl: 'assets/fish/2-siganus-rivulatus-creta2011-7597c.jpg',
     wikiUrl: 'https://en.wikipedia.org/wiki/Rabbitfish',
     habitats: {
       'reef': 0.9,
@@ -228,8 +222,7 @@ const List<Species> zambalesSpecies = <Species>[
     bestWindow: 'Night, after rain, murky water',
     hook: '1/0–3/0',
     sinker: '15–30 g (anchor bottom)',
-    imageUrl:
-        'assets/fish/clarias-batrachus-zoo-brno.jpg',
+    imageUrl: 'assets/fish/clarias-batrachus-zoo-brno.jpg',
     wikiUrl: 'https://en.wikipedia.org/wiki/Walking_catfish',
     habitats: {
       'estuary': 1.0,
@@ -255,8 +248,7 @@ const List<Species> zambalesSpecies = <Species>[
     bestWindow: 'Day or night on a moving tide',
     hook: '#4–#8 (small)',
     sinker: '15–30 g',
-    imageUrl:
-        'assets/fish/nemipterus-furcosus-jnc1121.jpg',
+    imageUrl: 'assets/fish/nemipterus-furcosus-jnc1121.jpg',
     wikiUrl: 'https://en.wikipedia.org/wiki/Nemipterus',
     habitats: {
       'sandy': 0.9,
@@ -282,8 +274,7 @@ const List<Species> zambalesSpecies = <Species>[
     bestWindow: 'Daytime, moving tide',
     hook: '#6–#10 (small)',
     sinker: '10–20 g',
-    imageUrl:
-        'assets/fish/scatophagus-argus.jpg',
+    imageUrl: 'assets/fish/scatophagus-argus.jpg',
     wikiUrl: 'https://en.wikipedia.org/wiki/Scatophagus_argus',
     habitats: {
       'structure': 0.8,
@@ -309,8 +300,7 @@ const List<Species> zambalesSpecies = <Species>[
     bestWindow: 'Daytime, calmer water',
     hook: '#4–#8 (small)',
     sinker: '10–20 g',
-    imageUrl:
-        'assets/fish/stoplight-parrotfish.jpg',
+    imageUrl: 'assets/fish/stoplight-parrotfish.jpg',
     wikiUrl: 'https://en.wikipedia.org/wiki/Parrotfish',
     habitats: {
       'reef': 1.0,

@@ -20,6 +20,7 @@ import '../theme.dart';
 import 'about_view.dart';
 import 'fish_view.dart';
 import 'knots_view.dart';
+import 'log_view.dart';
 import 'outlook_view.dart';
 import 'today_view.dart';
 
@@ -268,10 +269,15 @@ class _HomeShellState extends State<HomeShell> {
             child: IndexedStack(
               index: _tab,
               children: [
-                TodayView(f),
-                FishView(f),
-                OutlookView(f),
-                const KnotsView(),
+                for (final (i, w) in [
+                  TodayView(f),
+                  FishView(f),
+                  OutlookView(f),
+                  LogView(f, key: ValueKey(f.spot.key)),
+                  const KnotsView(),
+                ].indexed)
+                  // Pause animations on hidden tabs (saves battery).
+                  TickerMode(enabled: i == _tab, child: w),
               ],
             ),
           );
@@ -295,6 +301,10 @@ class _HomeShellState extends State<HomeShell> {
               icon: Icon(Icons.calendar_month_outlined, color: HC.slate),
               selectedIcon: Icon(Icons.calendar_month, color: HC.sunrise),
               label: '7-Day'),
+          NavigationDestination(
+              icon: Icon(Icons.menu_book_outlined, color: HC.slate),
+              selectedIcon: Icon(Icons.menu_book, color: HC.sunrise),
+              label: 'Log'),
           NavigationDestination(
               icon: Icon(Icons.anchor_outlined, color: HC.slate),
               selectedIcon: Icon(Icons.anchor, color: HC.sunrise),

@@ -38,9 +38,11 @@ Built with Flutter — one codebase, runs on **Android, iOS, Windows, macOS, Lin
 </p>
 <p align="center">
   <img src="docs/screenshots/spots.png" width="180" alt="My location and saved spots">
+  <img src="docs/screenshots/catch-log.png" width="180" alt="Catch log and stats">
+  <img src="docs/screenshots/catch-details.png" width="180" alt="Conditions saved per catch">
 </p>
 
-## Features (v0.1 MVP)
+## Features
 
 - **Today's bite window** — an hourly 0–100 bite score across the day.
 - **Feeding periods** — solunar Major (moon overhead / underfoot) and Minor (moonrise / moonset) windows, computed on-device.
@@ -50,7 +52,9 @@ Built with Flutter — one codebase, runs on **Android, iOS, Windows, macOS, Lin
 - **What's Biting** — target species for your coast (talakitok, apahap, lapu-lapu, maya-maya, tangigue and more), each with its own painted portrait and scored for today's conditions, with the lures, bait and technique that work.
 - **7-day outlook** — a daily bite rating, best window, moon phase and the top fish for each of the next 7 days at the selected spot.
 - **Rig guide per fish** — suggested hook size and sinker weight (grams) alongside the lures and bait.
-- **Knot guide** — FG, Uni, Non-Slip Loop, Palomar and Improved Clinch, each with a looping animated diagram and step-by-step tying, plus a "which knot when" for snaps and minnows.
+- **Catch log** — log each catch with a photo; tide, moon, solunar, weather and bite score are saved automatically. See your stats (best bait, spot, time, tide) and personal bests. Stays on your device, with backup / restore.
+- **My location & your spots** — GPS forecast where you stand, and save your own secret spots (on your device only).
+- **Knot guide** — FG, Uni, Non-Slip Loop, Palomar and Improved Clinch, each with step-by-step instructions and a picture for every step, plus a "which knot when" for snaps and minnows.
 - **Live tides** — real high/low times, current height and tidal-movement state (running / slack), feeding into the bite window and fish scoring (WorldTides; needs a free key).
 - **Spot-aware** — each spot's water type (reef, river mouth, structure, surf, sandy) reshapes the fish ranking and tips.
 - **About & support** — how-to, credits, and a Ko-fi link.
@@ -111,7 +115,7 @@ flutter build web --release      # Web
 - [x] Feedback box — send feedback from the app; approved comments shown on the website
 - [ ] iOS app (iPhone / iPad)
 - [x] AI "HookCast read" (Gemini) written from the day's live data
-- [ ] Catch log (species, size, photo, conditions-at-catch)
+- [x] Catch log — species, size, photo, conditions at catch, stats & personal bests, backup / restore (kept on your device)
 - [x] GPS "my location" spot + saved custom spots (kept on your device)
 
 ## Credits

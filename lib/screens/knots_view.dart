@@ -51,7 +51,6 @@ class KnotsView extends StatelessWidget {
           ),
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           children: [
-            KnotDiagram(kind: k.kind, wraps: k.wraps),
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(10),
@@ -64,36 +63,49 @@ class KnotsView extends StatelessWidget {
                       color: HC.sand, fontSize: 12.5, height: 1.35)),
             ),
             const SizedBox(height: 12),
-            for (var i = 0; i < k.steps.length; i++) _step(i + 1, k.steps[i]),
+            for (var i = 0; i < k.steps.length; i++)
+              _step(k, i + 1, k.steps[i]),
           ],
         ),
       ),
     );
   }
 
-  Widget _step(int n, String text) {
+  Widget _step(Knot k, int n, String text) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: Row(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 22,
-            height: 22,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: HC.teal.withValues(alpha: 0.18),
-              borderRadius: BorderRadius.circular(11),
-            ),
-            child: Text('$n',
-                style: const TextStyle(
-                    color: HC.teal, fontSize: 12, fontWeight: FontWeight.w700)),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 22,
+                height: 22,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: HC.teal.withValues(alpha: 0.18),
+                  borderRadius: BorderRadius.circular(11),
+                ),
+                child: Text('$n',
+                    style: const TextStyle(
+                        color: HC.teal,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700)),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(text,
+                    style: const TextStyle(
+                        color: HC.sand, fontSize: 13.5, height: 1.4)),
+              ),
+            ],
           ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(text,
-                style: const TextStyle(
-                    color: HC.sand, fontSize: 13.5, height: 1.4)),
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.only(left: 32),
+            child: KnotDiagram(kind: k.kind, step: n, height: 92),
           ),
         ],
       ),
