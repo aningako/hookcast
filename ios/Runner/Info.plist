@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Hookcast</string>
+	<string>HookCast</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -68,5 +68,11 @@
 	</array>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>HookCast uses your location to show the fishing forecast where you are and to save your own spots. Your location stays on your device.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>HookCast uses the camera so you can add a photo of your catch to your log. Photos stay on your device.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>HookCast lets you pick a photo of your catch from your library for your log. Photos stay on your device.</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 </dict>
 </plist>
