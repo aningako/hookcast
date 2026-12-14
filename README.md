@@ -128,5 +128,6 @@ Made by **aning**. Fishing grounds: Olongapo / Subic Bay Freeport → Iba, Zamba
 
 - Marine & weather data: [Open-Meteo](https://open-meteo.com) (free, no key).
 - Species photos: [Wikimedia Commons](https://commons.wikimedia.org) contributors, loaded on demand from the species' Wikipedia page (tap "Photo & species info"). Painted fish portraits render offline when a photo isn't available.
+- iOS version made possible by **SKYDEV.SOLUTIONS INC** — thank you!
 
 Licensed under the [MIT License](LICENSE).

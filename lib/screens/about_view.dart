@@ -315,7 +315,8 @@ class AboutView extends StatelessWidget {
                 const Text(
                   '• Marine & weather data: Open-Meteo (free, no key)\n'
                   '• Species photos: Wikimedia Commons contributors\n'
-                  '• Solunar: Schlyter low-precision sun/moon ephemeris',
+                  '• Solunar: Schlyter low-precision sun/moon ephemeris\n'
+                  '• iOS version made possible by SKYDEV.SOLUTIONS INC — thank you!',
                   style: TextStyle(color: HC.sand, fontSize: 13, height: 1.6),
                 ),
                 const SizedBox(height: 10),
