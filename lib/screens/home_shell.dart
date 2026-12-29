@@ -224,23 +224,28 @@ class _HomeShellState extends State<HomeShell> {
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 16,
-        title: Row(
-          children: [
-            const Icon(Icons.phishing, color: HC.sunrise, size: 24),
-            const SizedBox(width: 8),
-            RichText(
-              text: const TextSpan(
-                style: TextStyle(
-                    fontSize: 21,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: -0.5),
-                children: [
-                  TextSpan(text: 'Hook', style: TextStyle(color: HC.sand)),
-                  TextSpan(text: 'Cast', style: TextStyle(color: HC.sunrise)),
-                ],
+        // Shrinks on small phones instead of running into the spot name.
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Row(
+            children: [
+              const Icon(Icons.phishing, color: HC.sunrise, size: 24),
+              const SizedBox(width: 8),
+              RichText(
+                text: const TextSpan(
+                  style: TextStyle(
+                      fontSize: 21,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -0.5),
+                  children: [
+                    TextSpan(text: 'Hook', style: TextStyle(color: HC.sand)),
+                    TextSpan(text: 'Cast', style: TextStyle(color: HC.sunrise)),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
         actions: [
           _spotMenu(),
