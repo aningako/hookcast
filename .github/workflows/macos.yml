@@ -52,9 +52,13 @@ jobs:
       - name: Open it from the installer and take a picture
         run: |
           hdiutil attach -nobrowse out/*.dmg && cp -R /Volumes/HookCast/HookCast.app /Applications/
-          open /Applications/HookCast.app && sleep 35
+          /Applications/HookCast.app/Contents/MacOS/HookCast > out/app.log 2>&1 &
+          sleep 35
           pgrep -lx HookCast
-          screencapture -x out/screen.png || echo "no screenshot"
+          cat out/app.log
+          grep -q 'Skia rendering backend' out/app.log
+          if grep -q 'GPU Hang' out/app.log; then echo 'graphics hang'; exit 1; fi
+          screencapture -x out/screen.png
       - uses: actions/upload-artifact@v4
         if: always()
         with:

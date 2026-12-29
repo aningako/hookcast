@@ -32,5 +32,8 @@
 	<string>HookCast uses your location to show the fishing forecast where you are and to save your own spots. Your location stays on your device.</string>
 	<key>NSLocationUsageDescription</key>
 	<string>HookCast uses your location to show the fishing forecast where you are and to save your own spots. Your location stays on your device.</string>
+	<!-- The newer renderer hung the graphics on a test Mac (Flutter 3.50.2); use Skia. -->
+	<key>FLTEnableImpeller</key>
+	<false/>
 </dict>
 </plist>
