@@ -15,6 +15,7 @@ Built with Flutter — one codebase, runs on **Android, iOS, Windows, macOS, Lin
 <p align="center">
   <a href="https://github.com/aningako/hookcast/releases/latest/download/hookcast-android.apk"><img src="https://img.shields.io/badge/Download-Android%20APK-FF7A4D?style=for-the-badge&logo=android&logoColor=white" alt="Download for Android" height="44"></a>
   <a href="https://github.com/aningako/hookcast/releases/latest/download/HookCast-windows-setup.exe"><img src="https://img.shields.io/badge/Download-Windows-12A3B5?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows" height="44"></a>
+  <a href="https://github.com/aningako/hookcast/releases/latest/download/hookcast-macos.dmg"><img src="https://img.shields.io/badge/Download-macOS-6B7C85?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac" height="44"></a>
   <a href="https://github.com/aningako/hookcast/releases/latest/download/hookcast-linux-amd64.deb"><img src="https://img.shields.io/badge/Download-Linux%20.deb-0E4252?style=for-the-badge&logo=linux&logoColor=white" alt="Download for Linux" height="44"></a>
 </p>
 
@@ -23,6 +24,8 @@ Built with Flutter — one codebase, runs on **Android, iOS, Windows, macOS, Lin
   <sub>On a computer? <b>Scan with your phone</b> to download the Android app.<br>
   First time installing an APK? Allow <i>Install unknown apps</i> for your browser when asked. iPhone version coming soon.</sub>
 </p>
+
+**Mac, first time only:** Apple has not checked this app, so macOS blocks it once. Try to open HookCast, then go to **System Settings → Privacy & Security → Open Anyway** (on older macOS: right-click the app → **Open**).
 
 <p align="center"><a href="https://github.com/aningako/hookcast/releases/latest">All downloads &amp; release notes →</a></p>
 
@@ -114,6 +117,7 @@ flutter build web --release      # Web
 - [x] Tide heights + tide-movement factor in the bite score
 - [x] Real species photos (open-licensed) alongside the painted portraits
 - [x] Windows installer and Linux packages (.deb + portable) alongside the Android APK
+- [x] macOS app (Intel and Apple Silicon)
 - [x] In-app update checker — asks to update now or later when a new release is out
 - [x] Smart-TV friendly: outside links show a QR code to scan with your phone
 - [x] Feedback box — send feedback from the app; approved comments shown on the website
