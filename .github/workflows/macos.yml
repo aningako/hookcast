@@ -40,7 +40,7 @@ jobs:
           lipo -archs "$APP/Contents/MacOS/HookCast"
           /usr/libexec/PlistBuddy -c 'Print LSMinimumSystemVersion' -c 'Print CFBundleShortVersionString' "$APP/Contents/Info.plist"
           for f in "$APP/Contents/MacOS/HookCast" "$APP"/Contents/Frameworks/*.framework/Versions/A/*; do
-            [ -f "$f" ] && file "$f" | grep -q Mach-O && echo "$(basename "$f"): $(vtool -show-build "$f" | grep -E 'minos|version ' | tr -s ' ' | tr '\n' ' ')"
+            if [ -f "$f" ] && file "$f" | grep -q Mach-O; then echo "$(basename "$f"): $(vtool -show-build "$f" | grep -E 'minos|version ' | tr -s ' ' | tr '\n' ' ')"; fi
           done
       - name: Make the installer
         run: |
