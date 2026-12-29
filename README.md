@@ -57,7 +57,7 @@ Built with Flutter — one codebase, runs on **Android, iOS, Windows, macOS, Lin
 - **Catch log** — log each catch with a photo; tide, moon, solunar, weather and bite score are saved automatically. See your stats (best bait, spot, time, tide) and personal bests. Stays on your device, with backup / restore.
 - **My location & your spots** — GPS forecast where you stand, and save your own secret spots (on your device only).
 - **Knot guide** — FG, Uni, Non-Slip Loop, Palomar and Improved Clinch, each with step-by-step instructions and a picture for every step, plus a "which knot when" for snaps and minnows.
-- **Live tides** — real high/low times, current height and tidal-movement state (running / slack), feeding into the bite window and fish scoring (WorldTides; needs a free key).
+- **Live tides** — high/low times, current height and tidal-movement state (running / slack), feeding into the bite window and fish scoring (estimated from Open-Meteo Marine sea levels).
 - **Spot-aware** — each spot's water type (reef, river mouth, structure, surf, sandy) reshapes the fish ranking and tips.
 - **About & support** — how-to, credits, and a Ko-fi link.
 - **Date & time header** — today's day, date and clock, plus when the forecast last refreshed.
@@ -69,9 +69,11 @@ Built with Flutter — one codebase, runs on **Android, iOS, Windows, macOS, Lin
 | Waves / swell / sea temp | [Open-Meteo Marine](https://open-meteo.com/en/docs/marine-weather-api) | No |
 | Weather / wind / pressure | [Open-Meteo](https://open-meteo.com/) | No |
 | Solunar (sun/moon) | Computed on-device | No |
-| Tides (high/low, movement) | [WorldTides](https://www.worldtides.info) | Yes* |
+| Tides (high/low, movement) | [Open-Meteo Marine](https://open-meteo.com/en/docs/marine-weather-api) sea level* | No |
 
-\* The tide key goes in `lib/secrets.dart` (git-ignored, never committed). Without it the app still runs and falls back to a moon-phase tide proxy.
+\* The released apps get tides from a small server that turns Open-Meteo's hourly sea level into high and low times. They are model estimates: times and heights can differ from official tide tables, so do not use them for navigation or safety. Open-Meteo data is licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Building it yourself? Set your own tide server or a [WorldTides](https://www.worldtides.info) key in `lib/secrets.dart` (git-ignored, never committed). Without either, the app still runs and estimates tides from the moon phase.
 
 ## Run it
 
@@ -81,10 +83,10 @@ Built with Flutter — one codebase, runs on **Android, iOS, Windows, macOS, Lin
 # one-time: (re)generate the platform runners for this checkout
 flutter create .
 
-# one-time: set up local secrets (git-ignored). Tides need a free key.
+# one-time: set up local settings (git-ignored)
 cp lib/secrets.dart.example lib/secrets.dart
-#   then edit lib/secrets.dart and paste your WorldTides key
-#   (https://www.worldtides.info — free tier). Leave it '' to run without tides.
+#   optional: add a tide server or WorldTides key there.
+#   Leave them '' to use the moon-phase estimate.
 
 flutter pub get
 flutter run        # pick a device, or:
@@ -109,7 +111,7 @@ flutter build web --release      # Web
 
 ## Roadmap
 
-- [x] Tide heights + tide-movement factor in the bite score (WorldTides)
+- [x] Tide heights + tide-movement factor in the bite score
 - [x] Real species photos (open-licensed) alongside the painted portraits
 - [x] Windows installer and Linux packages (.deb + portable) alongside the Android APK
 - [x] In-app update checker — asks to update now or later when a new release is out
