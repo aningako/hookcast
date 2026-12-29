@@ -1,0 +1,51 @@
+name: iOS app check
+# Compiles the iPhone app without signing and opens it in a simulator. It cannot publish anything.
+on:
+  workflow_dispatch:
+  push:
+    branches: [ios-build]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15-intel
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Flutter
+        run: |
+          git clone -q --depth 1 -b 3.50.2 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Settings (public addresses only, no keys)
+        run: |
+          cat > lib/secrets.dart <<'EOF'
+          const String worldTidesKey = '';
+          const String webTideProxy = '/tides';
+          const String tideProxyUrl = 'https://hookcast-tides.aningako.workers.dev/tides';
+          const String aiReadUrl = 'https://hookcast-tides.aningako.workers.dev/read';
+          const String feedbackUrl = 'https://hookcast-tides.aningako.workers.dev/feedback';
+          const String statsUrl = 'https://hookcast-tides.aningako.workers.dev/stats';
+          EOF
+      - name: Test and build for iPhone (unsigned)
+        run: |
+          flutter pub get
+          flutter test
+          flutter build ios --release --no-codesign
+          P=build/ios/iphoneos/Runner.app/Info.plist
+          /usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' -c 'Print CFBundleShortVersionString' -c 'Print MinimumOSVersion' "$P"
+      - name: Open it in an iPhone simulator
+        run: |
+          flutter build ios --simulator --debug
+          mkdir -p out
+          ID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys;print([d["udid"] for r in json.load(sys.stdin)["devices"].values() for d in r if d["name"].startswith("iPhone")][-1])')
+          xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b
+          xcrun simctl install "$ID" build/ios/iphonesimulator/Runner.app
+          xcrun simctl launch "$ID" com.aningako.hookcast
+          sleep 50
+          xcrun simctl io "$ID" screenshot out/iphone.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hookcast-ios
+          path: out/
+          retention-days: 14
